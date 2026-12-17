@@ -18,7 +18,8 @@
 - `index.html` — 한 장짜리 랜딩
 - `style.css` — 외부 폰트·CDN 없이 시스템 폰트만 사용
 - `img/hero-textbook.png` (원본), `img/hero-textbook.webp` (페이지가 실제로 쓰는 경량본)
-- `img/logo-mark.svg` — 헤더·푸터 로고, 파비콘
+- `img/logo-cheolsu-face.png` — 헤더·푸터 로고, 파비콘 (머리띠 두른 철수 얼굴, 크림 원형. 1024 원본은 `artifacts/cheolsu-landing-v2/logo-cheolsu-face-1024-master.png`, 페이지에는 256px로 줄인 파일을 씀)
+- `img/logo-mark.svg` — 이전 상자 아이콘 로고, 페이지에서는 쓰지 않음
 
 ## 아직 비어 있는 자리
 - 전화·문자 번호: `index.html` 안 `전화번호 자리` / `번호 자리`

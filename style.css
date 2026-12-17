@@ -82,11 +82,13 @@ button:focus-visible {
   color: var(--navy);
   flex: 0 0 auto;
 }
-.brand-mark {
+.brand-logo {
   display: block;
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f7f2ec;
 }
 .brand-name {
   font-family: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", Batang, "Noto Serif KR", serif;
@@ -741,7 +743,7 @@ button:focus-visible {
   color: var(--ink);
   letter-spacing: -0.02em;
 }
-.foot-mark { display: block; width: 28px; height: 28px; }
+.foot-mark { display: block; width: 30px; height: 30px; border-radius: 50%; }
 .foot-tag { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
 .biz { margin-top: 18px; }
 .biz div {
@@ -820,7 +822,7 @@ button:focus-visible {
   .wrap { padding: 0 18px; }
   .top-in { min-height: 66px; gap: 12px; }
   .brand-name { font-size: 18px; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-logo { width: 38px; height: 38px; }
   .btn-sm { min-height: 42px; padding: 0 13px; font-size: 14.5px; }
   .hero { padding: 40px 0 36px; }
   .hero h1 { font-size: clamp(29px, 8.4vw, 38px); line-height: 1.28; }
@@ -889,7 +891,7 @@ button:focus-visible {
 @media (max-width: 380px) {
   .top-in { gap: 8px; }
   .brand-name { font-size: 15.5px; }
-  .brand-mark { width: 28px; height: 28px; }
+  .brand-logo { width: 32px; height: 32px; }
   .btn-sm { padding: 0 11px; font-size: 13.5px; min-height: 40px; }
 }
 

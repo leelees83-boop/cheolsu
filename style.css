@@ -972,3 +972,6 @@ button:focus-visible {
 .as-done { font-size: 24px; font-weight: 800; color: var(--accent-ink); margin: 0 0 8px; }
 .as-row + .as-row { margin-top: 10px; }
 .as-row--one { grid-template-columns: 1fr; }
+
+/* 사람에게는 안 보이는 함정 칸 — 봇이 채우면 의심 고객 */
+.as-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

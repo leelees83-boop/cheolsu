@@ -85,6 +85,7 @@
     fd.append("name", $("as-name").value.trim());
     fd.append("phone", phone);
     fd.append("consent", "yes");
+    fd.append("website", $("as-hp").value);
     fd.append("floor", $("as-floor").value);
     fd.append("elevator", $("as-elevator").value);
     fd.append("scope", $("as-scope").value);

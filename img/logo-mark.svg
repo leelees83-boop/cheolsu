@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="철수 바로 정리 로고">
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#032955"/>
+  <g fill="none" stroke="#f7f3ec" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="27" width="36" height="24" rx="2.5"/>
+    <path d="M32 27v24"/>
+    <path d="M14 38h36" stroke-width="2.4" opacity=".55"/>
+    <path d="M32 27c-3-6-11-8-13-4 1.6 4.2 8.6 5.4 13 4z"/>
+    <path d="M32 27c3-6 11-8 13-4-1.6 4.2-8.6 5.4-13 4z"/>
+  </g>
+  <circle cx="32" cy="27" r="2.6" fill="#f7f3ec"/>
+</svg>

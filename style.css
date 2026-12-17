@@ -818,6 +818,16 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.foot-admin {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: .55;
+}
+.foot-admin:hover,
+.foot-admin:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* ── 좁은 화면 ────────────────────────────────────────── */
 @media (max-width: 1080px) {
   .hero-in { gap: 36px; }

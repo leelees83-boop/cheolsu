@@ -1,7 +1,7 @@
 /* 철수 바로 정리 — 사진 접수
    서버(Cloudflare Worker) 주소를 API_URL 에 넣으면 작동합니다. 비어 있으면 "준비 중"으로 표시됩니다. */
 (() => {
-  const API_URL = ""; // 예: "https://cheolsu-assess.아이디.workers.dev/api/submit"
+  const API_URL = "https://cheolsu-assess.leelees83.workers.dev/api/submit";
   const MAX_IMAGES = 12, VIDEO_FRAMES = 8, MAX_SIDE = 1600, MIN_VIEWS = 5;
 
   const $ = (id) => document.getElementById(id);

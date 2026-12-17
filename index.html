@@ -187,65 +187,6 @@
     </div>
   </section>
 
-  <!-- ④-2 사진 접수 -->
-  <section id="assess" class="sec sec--off">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>사진을 올리고 판정서를 받으세요</h2>
-        <p class="sec-lead">사진 다섯 장 이상이나 가게를 한 바퀴 찍은 동영상을 올려 주세요. 시공 업체 확인을 거쳐 24시간 안에 판정서를 문자로 보내 드립니다.</p>
-      </div>
-      <div class="as-box">
-        <div class="as-form">
-          <div class="as-row">
-            <label class="as-field"><span>업종</span>
-              <select id="as-type"><option>식당</option><option>카페</option><option>주점</option><option>소매점</option><option>사무실</option><option>기타</option></select>
-            </label>
-            <label class="as-field"><span>평수 (전용)</span>
-              <input id="as-area" type="number" min="3" max="200" inputmode="numeric" placeholder="예: 20">
-            </label>
-          </div>
-          <div class="as-row">
-            <label class="as-field"><span>층</span>
-              <select id="as-floor"><option>1층</option><option>2층 이상</option><option>지하</option></select>
-            </label>
-            <label class="as-field"><span>엘리베이터</span>
-              <select id="as-elevator"><option>없음</option><option>있음</option></select>
-            </label>
-          </div>
-          <div class="as-row as-row--one">
-            <label class="as-field"><span>원하는 범위</span>
-              <select id="as-scope"><option value="철거">철거만 (뜯고 치우기)</option><option value="원상복구">원상복구 (마감까지)</option></select>
-            </label>
-          </div>
-          <div class="as-row">
-            <label class="as-field"><span>이름 (선택)</span>
-              <input id="as-name" type="text" maxlength="20" autocomplete="name">
-            </label>
-            <label class="as-field"><span>휴대폰 번호</span>
-              <input id="as-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
-            </label>
-          </div>
-          <p class="as-guide">찍어 주실 곳 — 입구 정면 · 안에서 밖으로 전경 · 밖에서 안으로 전경 · 천장 · 바닥 · 주방/설비 · 화장실 · 간판 · 전기 분전반</p>
-          <button type="button" class="as-drop" id="as-drop">사진 · 동영상 선택</button>
-          <input id="as-file" type="file" accept="image/*,video/*" multiple hidden>
-          <div class="as-thumbs" id="as-thumbs"></div>
-          <label class="as-hp" aria-hidden="true">웹사이트 주소<input id="as-hp" type="text" tabindex="-1" autocomplete="off"></label>
-          <label class="as-consent"><input id="as-consent" type="checkbox">
-            <span>개인정보 수집·이용에 동의합니다. 수집 항목: 이름, 휴대폰 번호, 현장 사진 · 목적: 판정서 작성과 발송 · 보관: 접수 후 60일 뒤 삭제 · 동의하지 않으시면 문자로 사진을 보내 주셔도 됩니다.</span>
-          </label>
-          <button type="button" class="btn btn-mid as-go" id="as-go" disabled>판정서 신청하기</button>
-          <p class="as-status" id="as-status" aria-live="polite"></p>
-        </div>
-        <div class="as-out" id="as-out">
-          <p class="as-step"><b>1</b> 사진을 올리면 판정서 초안이 만들어집니다</p>
-          <p class="as-step"><b>2</b> 시공 업체가 사진을 보고 금액을 확인합니다</p>
-          <p class="as-step"><b>3</b> 확정된 판정서를 문자로 보내 드립니다</p>
-          <p class="as-fine">판정서는 사진을 보고 낸 예상 범위이며 견적이나 계약이 아닙니다. 사진에는 상가 내부만 나오게 찍어 주세요.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ⑤ 판정서 샘플 (시공 사례 자리) -->
   <section id="samples" class="sec sec--off">
     <div class="wrap">
@@ -387,11 +328,70 @@
       <h2>상가 사진 다섯 장이면 됩니다</h2>
       <p class="cta-sub">판정서는 사진을 받은 뒤 24시간 안에 보내 드립니다. 군산 중심, 익산·전북까지.</p>
       <div class="cta-btns">
-        <a class="btn btn-lg btn-white" href="#judgment">무료 판정서 신청</a>
+        <a class="btn btn-lg btn-white" href="#assess">무료 판정서 신청</a>
         <a class="btn btn-lg btn-ghost" href="#samples">판정서 샘플 보기</a>
       </div>
       <a class="cta-link" href="#process">사진은 어떻게 찍어야 하나요?</a>
       <p class="cta-note">전화 · 문자 <span class="ph">전화번호 자리</span> — 번호를 받는 대로 이 자리에 표시합니다.</p>
+    </div>
+  </section>
+
+  <!-- ④-2 사진 접수 -->
+  <section id="assess" class="sec sec--off">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>사진을 올리고 판정서를 받으세요</h2>
+        <p class="sec-lead">사진 다섯 장 이상이나 가게를 한 바퀴 찍은 동영상을 올려 주세요. 시공 업체 확인을 거쳐 24시간 안에 판정서를 문자로 보내 드립니다.</p>
+      </div>
+      <div class="as-box">
+        <div class="as-form">
+          <div class="as-row">
+            <label class="as-field"><span>업종</span>
+              <select id="as-type"><option>식당</option><option>카페</option><option>주점</option><option>소매점</option><option>사무실</option><option>기타</option></select>
+            </label>
+            <label class="as-field"><span>평수 (전용)</span>
+              <input id="as-area" type="number" min="3" max="200" inputmode="numeric" placeholder="예: 20">
+            </label>
+          </div>
+          <div class="as-row">
+            <label class="as-field"><span>층</span>
+              <select id="as-floor"><option>1층</option><option>2층 이상</option><option>지하</option></select>
+            </label>
+            <label class="as-field"><span>엘리베이터</span>
+              <select id="as-elevator"><option>없음</option><option>있음</option></select>
+            </label>
+          </div>
+          <div class="as-row as-row--one">
+            <label class="as-field"><span>원하는 범위</span>
+              <select id="as-scope"><option value="철거">철거만 (뜯고 치우기)</option><option value="원상복구">원상복구 (마감까지)</option></select>
+            </label>
+          </div>
+          <div class="as-row">
+            <label class="as-field"><span>이름 (선택)</span>
+              <input id="as-name" type="text" maxlength="20" autocomplete="name">
+            </label>
+            <label class="as-field"><span>휴대폰 번호</span>
+              <input id="as-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+            </label>
+          </div>
+          <p class="as-guide">찍어 주실 곳 — 입구 정면 · 안에서 밖으로 전경 · 밖에서 안으로 전경 · 천장 · 바닥 · 주방/설비 · 화장실 · 간판 · 전기 분전반</p>
+          <button type="button" class="as-drop" id="as-drop">사진 · 동영상 선택</button>
+          <input id="as-file" type="file" accept="image/*,video/*" multiple hidden>
+          <div class="as-thumbs" id="as-thumbs"></div>
+          <label class="as-hp" aria-hidden="true">웹사이트 주소<input id="as-hp" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="as-consent"><input id="as-consent" type="checkbox">
+            <span>개인정보 수집·이용에 동의합니다. 수집 항목: 이름, 휴대폰 번호, 현장 사진 · 목적: 판정서 작성과 발송 · 보관: 접수 후 60일 뒤 삭제 · 동의하지 않으시면 문자로 사진을 보내 주셔도 됩니다.</span>
+          </label>
+          <button type="button" class="btn btn-mid as-go" id="as-go" disabled>판정서 신청하기</button>
+          <p class="as-status" id="as-status" aria-live="polite"></p>
+        </div>
+        <div class="as-out" id="as-out">
+          <p class="as-step"><b>1</b> 사진을 올리면 판정서 초안이 만들어집니다</p>
+          <p class="as-step"><b>2</b> 시공 업체가 사진을 보고 금액을 확인합니다</p>
+          <p class="as-step"><b>3</b> 확정된 판정서를 문자로 보내 드립니다</p>
+          <p class="as-fine">판정서는 사진을 보고 낸 예상 범위이며 견적이나 계약이 아닙니다. 사진에는 상가 내부만 나오게 찍어 주세요.</p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -1,23 +1,28 @@
 /* 철수 바로 정리 — 랜딩 1페이지
-   톤: 제주 감귤 오렌지(밝은 주홍) · 크림 바탕 · 둥근 카드 18px · 버튼 13.5px.
+   톤: 제주 한라봉 3색 — 오렌지 #E96E0D · 골드 #F5AE1B · 귤잎 딥그린 #2C472C / 크림 바탕 · 둥근 카드 18px · 버튼 13.5px.
    외부 폰트·이미지·스크립트 없음. 모든 그림은 CSS로만. */
 
 :root {
-  --accent: #e8590c;        /* 메인 감귤 오렌지 — 흰 글자 굵은 큰글씨 3:1 이상(3.6:1) */
-  --accent-deep: #c74a05;   /* hover */
-  --accent-ink: #b84300;    /* 흰 바탕 위 글자·아이콘 (5.5:1) */
-  --accent-bright: #ff8b2c; /* 밝은 강조 */
-  --accent-band: #c84a0a;   /* CTA 띠·강조 버튼 (흰 글자 4.7:1) */
+  --accent: #E96E0D;        /* Sunset Bulb 한라봉 오렌지 — 메인 포인트·주요 버튼 (흰 글자 굵은 큰글씨 3.1:1) */
+  --accent-deep: #C05508;   /* hover (흰 글자 4.6:1) */
+  --accent-ink: #A84A05;    /* 밝은 바탕 위 글자·아이콘 (흰 바탕 5.8:1) */
+  --accent-bright: #F5AE1B; /* Juicy Sunrise 한라봉 골드 — 보조 하이라이트 */
+  --gold: #F5AE1B;          /* Juicy Sunrise 한라봉 골드 — 배지·태그·말풍선 바탕 (위 글자는 반드시 #221c18/#2C472C) */
+  --gold-soft: #FDEFD4;     /* 골드 계열 부드러운 바탕 */
+  --green: #2C472C;         /* Citrus Jungle 귤잎 딥그린 — CTA 띠·보조 버튼·제목/숫자 강조 (흰 글자 10.3:1) */
+  --green-deep: #203521;    /* 딥그린 hover */
+  --green-soft: #EEF3E8;    /* 딥그린 계열 부드러운 바탕 */
+  --accent-band: #2C472C;   /* CTA 띠·강조 배경 — 귤잎 딥그린 (흰 글자 10.3:1) */
   --white: #fffdfb;
-  --off: #fdf6ef;
-  --tint: #fff1e3;
+  --off: #faf5ea;
+  --tint: #fdf0d9;
   --ink: #221c18;
   --body: #3f3733;
   --muted: #6b5f57;
-  --line: rgba(232, 89, 12, 0.16);
-  --line-soft: rgba(184, 67, 0, 0.1);
-  --shadow: rgba(184, 67, 0, 0.16);
-  --shadow-strong: rgba(184, 67, 0, 0.2);
+  --line: rgba(233, 110, 13, 0.18);
+  --line-soft: rgba(44, 71, 44, 0.12);
+  --shadow: rgba(110, 70, 15, 0.14);
+  --shadow-strong: rgba(90, 60, 15, 0.2);
   --r-lg: 18px;
   --r-md: 14px;
   --r-btn: 13.5px;
@@ -59,7 +64,7 @@ svg { display: block; }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(232, 89, 12, 0.55);
+  outline: 3px solid rgba(233, 110, 13, 0.55);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -84,7 +89,7 @@ button:focus-visible {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--accent-ink);
+  color: var(--green);
   flex: 0 0 auto;
 }
 .brand-logo {
@@ -141,16 +146,16 @@ button:focus-visible {
   font-size: 18px;
   margin-left: 8px;
   flex: 0 0 auto;
-  background: var(--accent-band);
-  border-color: var(--accent-band);
+  background: var(--green);
+  border-color: var(--green);
 }
-.btn-sm:hover { background: #a83a00; border-color: #a83a00; }
+.btn-sm:hover { background: var(--green-deep); border-color: var(--green-deep); }
 .btn-line {
   background: var(--white);
-  color: var(--accent-ink);
-  border-color: rgba(232, 89, 12, 0.4);
+  color: var(--green);
+  border-color: rgba(44, 71, 44, 0.38);
 }
-.btn-line:hover { background: #fff4ea; border-color: var(--accent); }
+.btn-line:hover { background: var(--green-soft); border-color: var(--green); }
 
 /* ── 첫 화면 ──────────────────────────────────────────── */
 .hero { padding: 46px 0 30px; }
@@ -206,7 +211,7 @@ button:focus-visible {
   object-fit: cover;
   border-radius: var(--r-lg);
   border: 1px solid var(--line);
-  background: #f3ead9;
+  background: #f6efe2;
   box-shadow: 0 26px 60px -38px var(--shadow-strong);
 }
 .hero-fig figcaption {
@@ -240,13 +245,13 @@ button:focus-visible {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   padding-top: 22px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 3px solid var(--gold);
 }
 .fact b {
   display: block;
   font-size: 24px;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--green);
   letter-spacing: -0.03em;
 }
 .fact span {
@@ -269,6 +274,7 @@ button:focus-visible {
   font-size: clamp(30px, 3.3vw, 46px);
   line-height: 1.2;
   letter-spacing: -0.03em;
+  color: var(--green);
 }
 .sec-lead {
   margin-top: 12px;
@@ -296,7 +302,7 @@ button:focus-visible {
   transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 .sit:hover {
-  border-color: rgba(232, 89, 12, 0.5);
+  border-color: rgba(233, 110, 13, 0.5);
   transform: translateY(-2px);
   box-shadow: 0 16px 34px -26px var(--shadow-strong);
 }
@@ -307,7 +313,7 @@ button:focus-visible {
   width: 64px;
   height: 64px;
   border-radius: var(--r-md);
-  background: var(--tint);
+  background: var(--gold-soft);
   color: var(--accent-ink);
 }
 .sit-ico svg { width: 30px; height: 30px; }
@@ -396,12 +402,12 @@ button:focus-visible {
   gap: 10px;
 }
 .tile {
-  background: var(--accent-band);
+  background: var(--green);
   border-radius: var(--r-md);
   padding: 13px 18px;
   color: #fff;
 }
-.tile span { display: block; font-size: 14px; color: #fff; }
+.tile span { display: block; font-size: 14px; color: #FCE9BF; }
 .tile b {
   display: block;
   margin-top: 1px;
@@ -429,7 +435,7 @@ button:focus-visible {
   width: 74px;
   height: 26px;
   border-radius: 6px;
-  background: #ffe0c7;
+  background: #F8D98E;
   vertical-align: middle;
 }
 .bar-s { width: 96px; height: 20px; }
@@ -473,14 +479,14 @@ button:focus-visible {
 }
 .sample-thumb {
   padding: 20px 26px;
-  background: #fbeadb;
+  background: #FBF2DF;
   border-bottom: 1px solid var(--line);
 }
 .mini {
   padding: 14px 15px 12px;
   background: #fff;
   border-radius: 10px;
-  box-shadow: 0 -2px 0 rgba(184, 67, 0, 0.04), 0 14px 26px -18px var(--shadow-strong);
+  box-shadow: 0 -2px 0 rgba(44, 71, 44, 0.05), 0 14px 26px -18px var(--shadow-strong);
   min-height: 214px;
 }
 .mini-head {
@@ -498,25 +504,25 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   padding: 5px 0;
-  border-bottom: 1px solid #f8ebdd;
+  border-bottom: 1px solid #f4e7d2;
   font-size: 11px;
   color: var(--body);
 }
-.mini-row i { flex: 0 0 auto; width: 34px; border-bottom: 1px dotted #ddc3ad; }
+.mini-row i { flex: 0 0 auto; width: 34px; border-bottom: 1px dotted #d9c2a0; }
 .mini-box {
   margin-top: 7px;
   padding: 7px 10px;
   border: 1px solid var(--accent);
   border-radius: 6px;
 }
-.mini-box.light { border: 1px solid var(--line); }
+.mini-box.light { border: 1px solid rgba(44, 71, 44, 0.24); }
 .mini-k { display: block; font-size: 9.5px; color: var(--muted); }
 .mini-amt {
   display: block;
   margin-top: 1px;
   font-size: 17px;
   font-weight: 700;
-  color: var(--accent-ink);
+  color: var(--green);
   letter-spacing: -0.02em;
 }
 .mini-lines { margin-top: 8px; }
@@ -525,7 +531,7 @@ button:focus-visible {
   height: 5px;
   margin-top: 4px;
   border-radius: 3px;
-  background: #f7e9da;
+  background: #f1e6d2;
 }
 .mini-lines i:nth-child(2) { width: 88%; }
 .mini-lines i:nth-child(4) { width: 70%; }
@@ -534,17 +540,17 @@ button:focus-visible {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--tint);
-  color: var(--accent-ink);
+  background: var(--gold);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.tag-quiet { background: #f4ece4; color: var(--muted); }
+.tag-quiet { background: #f1ece3; color: var(--muted); }
 .sample-body h3 { margin-top: 8px; font-size: 20px; letter-spacing: -0.03em; }
 .sample-body p { margin-top: 3px; font-size: 16.5px; color: var(--muted); }
 
-.is-pending { border-style: dashed; border-color: rgba(232, 89, 12, 0.42); }
+.is-pending { border-style: dashed; border-color: rgba(233, 110, 13, 0.45); }
 .pending-thumb {
   display: flex;
   flex-direction: column;
@@ -554,7 +560,7 @@ button:focus-visible {
   min-height: 214px;
   padding: 22px 26px;
   text-align: center;
-  background: #fcf1e6;
+  background: #FBF2DF;
   color: var(--muted);
 }
 .pending-ico {
@@ -602,8 +608,8 @@ button:focus-visible {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--accent-band);
-  color: #fff;
+  background: var(--gold);
+  color: var(--ink);
   font-size: 16px;
   font-weight: 700;
 }
@@ -635,8 +641,8 @@ button:focus-visible {
   margin-left: auto;
   padding: 12px 16px;
   border-radius: 16px 16px 5px 16px;
-  background: var(--accent-band);
-  color: #fff;
+  background: var(--gold);
+  color: var(--ink);
   font-size: 16.5px;
   line-height: 1.45;
 }
@@ -651,7 +657,7 @@ button:focus-visible {
   display: block;
   height: 48px;
   border-radius: 9px;
-  background: #f4dfcb;
+  background: #f3e3c8;
 }
 .msg-in {
   display: flex;
@@ -677,7 +683,7 @@ button:focus-visible {
   border: 1.5px solid var(--accent);
   border-radius: 3px;
 }
-.doc i { display: block; height: 3px; background: #f0d3bb; border-radius: 2px; }
+.doc i { display: block; height: 3px; background: #f0d9b8; border-radius: 2px; }
 .doc i:first-child { width: 100%; background: var(--accent); }
 .doc i:last-child { width: 70%; }
 .msg-cap {
@@ -686,10 +692,11 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* ── 오렌지 CTA ────────────────────────────────────────── */
+/* ── 딥그린 CTA ────────────────────────────────────────── */
 .cta {
   padding: 68px 0;
-  background: var(--accent-band);
+  background: var(--green);
+  border-top: 4px solid var(--gold);
   color: #fff;
   text-align: center;
 }
@@ -702,7 +709,7 @@ button:focus-visible {
 .cta-sub {
   margin-top: 12px;
   font-size: 20px;
-  color: #fff;
+  color: #F6E7C6;
 }
 .cta-btns {
   display: flex;
@@ -714,9 +721,9 @@ button:focus-visible {
 .btn-white {
   background: #fff;
   border-color: #fff;
-  color: var(--accent-ink);
+  color: var(--green);
 }
-.btn-white:hover { background: #fff4ea; border-color: #fff4ea; }
+.btn-white:hover { background: var(--green-soft); border-color: var(--green-soft); }
 .btn-ghost {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.6);
@@ -730,12 +737,13 @@ button:focus-visible {
   font-weight: 700;
   color: #fff;
   text-decoration: underline;
+  text-decoration-color: var(--gold);
   text-underline-offset: 4px;
 }
 .cta-note {
   margin-top: 20px;
   font-size: 16px;
-  color: #fff;
+  color: #F6E7C6;
 }
 
 /* 준비 중 자리 표기 */
@@ -865,7 +873,7 @@ button:focus-visible {
   .cta-row { margin-top: 16px; gap: 10px; }
   .btn { width: 100%; min-height: 62px; font-size: 19px; }
   .btn-sm { width: auto; }
-  .btn-mid { width: 100%; min-height: 58px; font-size: 18.5px; }
+  .btn-mid { width: 100%; min-height: 58px; font-size: 19px; }
   .hero-note { font-size: 15.5px; margin-top: 12px; }
   .hero-link { font-size: 17px; margin-top: 12px; }
   .facts-in { grid-template-columns: 1fr 1fr; gap: 16px 14px; padding-top: 18px; }
@@ -959,14 +967,14 @@ button:focus-visible {
 .as-status { font-size: 15px; color: var(--muted); margin: 9px 0 0; min-height: 1.4em; }
 .as-empty { color: var(--muted); font-size: 16px; margin: 0; }
 .as-head { font-size: 16px; font-weight: 700; color: var(--accent-ink); margin: 0; }
-.as-range { font-size: 32px; font-weight: 800; color: var(--ink); margin: 5px 0 2px; letter-spacing: -0.02em; }
+.as-range { font-size: 32px; font-weight: 800; color: var(--green); margin: 5px 0 2px; letter-spacing: -0.02em; }
 .as-sub { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
 .as-table { width: 100%; border-collapse: collapse; font-size: 16.5px; }
 .as-table td { padding: 8px 4px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .as-amt { text-align: right; white-space: nowrap; font-weight: 600; color: var(--ink); }
 .as-ev { display: block; font-size: 13.5px; color: var(--muted); }
 .as-flag { background: var(--tint); border-left: 3px solid var(--accent); padding: 9px 12px; margin: 9px 0 0; font-size: 15.5px; border-radius: 0 8px 8px 0; }
-.as-hold { background: #fff7e6; border-left: 3px solid #c98a00; padding: 9px 12px; margin: 7px 0 0; font-size: 15.5px; border-radius: 0 8px 8px 0; }
+.as-hold { background: var(--gold-soft); border-left: 3px solid #B27C00; padding: 9px 12px; margin: 7px 0 0; font-size: 15.5px; border-radius: 0 8px 8px 0; }
 .as-cta { width: 100%; margin-top: 16px; }
 .as-fine { font-size: 14.5px; color: var(--muted); margin: 14px 0 0; }
 @media (max-width: 860px) {
@@ -978,7 +986,7 @@ button:focus-visible {
 .as-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.5; cursor: pointer; }
 .as-consent input { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 1px; }
 .as-step { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; font-size: 17px; color: var(--ink); }
-.as-step b { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-band); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+.as-step b { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
 .as-done { font-size: 24px; font-weight: 800; color: var(--accent-ink); margin: 0 0 8px; }
 .as-row + .as-row { margin-top: 10px; }
 .as-row--one { grid-template-columns: 1fr; }

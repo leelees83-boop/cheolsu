@@ -85,6 +85,8 @@
     fd.append("name", $("as-name").value.trim());
     fd.append("phone", phone);
     fd.append("consent", "yes");
+    fd.append("thirdParty", $("as-thirdparty").checked ? "yes" : "no");
+    fd.append("marketing", $("as-marketing").checked ? "yes" : "no");
     fd.append("website", $("as-hp").value);
     fd.append("floor", $("as-floor").value);
     fd.append("elevator", $("as-elevator").value);
@@ -98,7 +100,7 @@
       const box = el("div");
       box.append(el("p", "접수됐습니다", "as-done"),
         el("p", `접수번호 ${data.id}`, "as-sub"),
-        el("p", "시공 업체 확인을 거쳐 24시간 안에 판정서를 문자로 보내 드립니다.", "as-step"));
+        el("p", "협력업체 확인을 거쳐 24시간 안에 판정서를 문자로 보내 드립니다.", "as-step"));
       $("as-out").replaceChildren(box);
       images = []; refresh(); status("");
       box.scrollIntoView({ behavior: "smooth", block: "start" });

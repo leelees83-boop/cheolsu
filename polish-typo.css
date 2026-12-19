@@ -1,0 +1,515 @@
+/* ==========================================================================
+   철수 바로 정리 — 글씨 연출 (polish-typo.css)
+   — style.css 뒤에 한 줄만 붙이면 되는 "덧입히기" 전용 스타일시트.
+     <link rel="stylesheet" href="style.css?v=...">
+     <link rel="stylesheet" href="polish-typo.css">
+   — 원본 HTML·style.css는 건드리지 않습니다. 글씨(서체·위계·강조·숫자·대비)만 다듬습니다.
+   — 팔레트 유지: 한라봉 오렌지 #E96E0D / 골드 #F5AE1B / 귤잎 딥그린 #2C472C.
+   — 웹폰트(둘 다 SIL Open Font License 1.1, 상업적 무료):
+       1) Pretendard Variable — 본문·UI·숫자 (jsDelivr, 동적 서브셋)
+       2) Gowun Batang (고운바탕) — 제목·브랜드 (Google Fonts, 700 한 굵기만)
+     네트워크가 막히면 시스템 한글 폰트로 자동 폴백합니다(맨 아래 스택).
+   ========================================================================== */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap");
+
+:root {
+  /* 서체 스택 — 웹폰트 → OS 기본 한글 폰트 순 */
+  --ty-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+  --ty-serif: "Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR",
+    "AppleMyungjo", Batang, serif;
+
+  /* 색 — 기존 한라봉 3색 그대로, 대비만 4.5:1 이상으로 끌어올림 */
+  --ty-orange-strong: #C05508; /* 흰 글자 4.62:1 — 기존 --accent-deep 색상값. 주황 버튼 바탕 */
+  --ty-orange-ink: #A84A05;    /* 흰 바탕 5.76:1 / 골드소프트 5.07:1 — 기존 --accent-ink */
+  --ty-green: #2C472C;         /* 흰 바탕 10.1:1 */
+  --ty-gold: #F5AE1B;          /* 강조 바·형광펜·숫자 장식 */
+  --ty-gold-on-green: #F5AE1B; /* 딥그린 바탕 5.36:1 */
+  --ty-ink: #221c18;
+  --ty-body: #3f3733;
+
+  /* 보조 글자색을 한 단계 진하게: 흰 6.57 / off 6.13 / gold-soft 5.87 (기존 #6b5f57의 5.43→) */
+  --muted: #665a52;
+}
+
+/* ── 1. 기본 서체·본문 리듬 ─────────────────────────────────────────── */
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ty-sans);
+  font-size: 20px;
+  line-height: 1.64;
+  letter-spacing: -0.012em;
+  color: var(--ty-body);
+  font-variant-numeric: tabular-nums; /* 숫자 자리 고정 — 표·가격·시간이 흔들리지 않게 */
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+p, li, dd, dt { text-wrap: pretty; }
+
+/* ── 2. 제목: 고운바탕(책·교과서) + 딥그린/골드 규칙 ────────────────── */
+h1, h2, .brand-name, .foot-name {
+  font-family: var(--ty-serif);
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+h3, h4 {
+  font-family: var(--ty-sans);
+  font-weight: 700;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+/* 목차 상자 안의 작은 제목은 본문 서체 그대로 */
+.art-toc h2, .legal-toc h2, .foot-col h4 {
+  font-family: var(--ty-sans);
+}
+
+/* 첫 화면 제목 */
+.hero h1 {
+  font-size: clamp(33px, 4.35vw, 56px);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  color: var(--ty-ink);
+}
+
+/* 섹션 제목 — 딥그린 서체 제목 + 아래 짧은 골드 바(교과서 단원 제목 느낌) */
+.sec-head h2,
+.judge-copy h2 {
+  font-size: clamp(29px, 3.2vw, 44px);
+  line-height: 1.26;
+  letter-spacing: -0.024em;
+  color: var(--ty-green);
+}
+
+.sec-head h2::after,
+.judge-copy h2::after,
+.page-head h1::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 5px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--ty-gold);
+}
+
+/* 서브페이지·법률 문서 대제목 */
+.page-head h1,
+.legal-head h1 {
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  color: var(--ty-ink);
+}
+.page-head h1 { font-size: clamp(29px, 4vw, 46px); }
+.legal-head h1 { font-size: clamp(28px, 3.4vw, 41px); }
+
+/* 딥그린 상자 안 제목 */
+.cta h2,
+.ask-box h2 {
+  color: #fff;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+}
+.cta h2::after,
+.ask-box h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--ty-gold);
+}
+.ask-box h2::after { margin-left: 0; }
+.ask-box--slim h2::after { margin-top: 10px; height: 4px; width: 38px; }
+
+/* 브랜드 워드마크 */
+.brand-name { letter-spacing: -0.015em; }
+.foot-name { letter-spacing: -0.015em; }
+
+/* 작은 카드 제목(h3) — 또박또박한 고딕 */
+.hero h1, .sec-head h2 { text-wrap: balance; }
+
+/* ── 3. 리드 문단·핵심 어구 강조 ─────────────────────────────────────── */
+.lead {
+  font-size: 21px;
+  line-height: 1.62;
+  letter-spacing: -0.015em;
+  color: var(--ty-body);
+}
+.sec-lead {
+  font-size: 20px;
+  line-height: 1.64;
+  letter-spacing: -0.01em;
+  color: var(--ty-body);
+}
+
+/* 핵심 약속 어구("A4 한 장 판정서", "협력업체 연결") — 골드 형광펜 밑줄 */
+.lead strong,
+.em-hl {
+  color: var(--ty-ink);
+  font-weight: 700;
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 2px;
+  background-image: linear-gradient(
+    transparent 60%,
+    rgba(245, 174, 27, 0.58) 60%,
+    rgba(245, 174, 27, 0.58) 95%,
+    transparent 95%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 서비스 안내·콜아웃 안 강조 — 오렌지 잉크 포인트 */
+.svc-note strong,
+.callout strong {
+  color: var(--ty-orange-ink);
+  font-weight: 700;
+}
+
+/* 선택형 강조 유틸리티 — HTML의 어구를 <span class="…">로 감싸면 바로 적용 */
+.em-orange { color: var(--ty-orange-ink); font-weight: 700; }   /* 밝은 바탕 위 오렌지 포인트 */
+.em-green  { color: var(--ty-green); font-weight: 700; }        /* 딥그린 앵커 */
+.cta .em-orange, .ask-box .em-orange,
+.on-dark .em-orange { color: var(--ty-gold-on-green); font-weight: 700; } /* 딥그린 위 골드 글자 */
+.cta .em-hl, .ask-box .em-hl {
+  color: #fff;
+  background-image: linear-gradient(transparent 62%, rgba(245, 174, 27, 0.5) 62%, rgba(245, 174, 27, 0.5) 95%, transparent 95%);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ── 4. 숫자·가격·통계: 자릿수 고정 + 크기·굵기 대비 강화 ───────────── */
+.fact b {
+  font-family: var(--ty-serif);
+  font-size: clamp(22px, 1.9vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ty-green);
+  font-variant-numeric: tabular-nums;
+}
+.fact span {
+  margin-top: 3px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.mini-amt {
+  font-family: var(--ty-serif);
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.as-range {
+  font-family: var(--ty-serif);
+  font-size: clamp(32px, 3.2vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.as-done {
+  font-family: var(--ty-serif);
+  font-size: 27px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ty-orange-ink);
+}
+.as-amt, .demo-row b, .step-num, .q-num, .basis-num, .page-meta,
+.biz dd, .legal-meta, .tile b, .as-table, .demo-amt {
+  font-variant-numeric: tabular-nums;
+}
+.as-amt { font-weight: 700; color: var(--ty-ink); }
+.as-head { color: var(--ty-orange-ink); font-size: 16.5px; letter-spacing: -0.01em; }
+.as-step { font-size: 17.5px; line-height: 1.55; }
+.as-sub { font-size: 15.5px; line-height: 1.5; }
+
+.tile span { font-size: 14.5px; letter-spacing: 0.01em; color: #FCE9BF; }
+.tile b { letter-spacing: -0.015em; }
+
+.demo-amt { font-size: 22px; letter-spacing: -0.01em; }
+.demo-sub { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+
+/* ── 5. 캡션·라벨·작은 글씨: 최소 크기 끌어올리기 ───────────────────── */
+.hero-note { font-size: 17px; line-height: 1.55; color: var(--muted); }
+.hero-fig figcaption { font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+.chips-label { color: var(--muted); font-weight: 700; letter-spacing: -0.005em; }
+.chip { letter-spacing: -0.005em; }
+.eyebrow { font-size: 14.5px; letter-spacing: 0.02em; }
+.tag { font-size: 13.5px; letter-spacing: 0.015em; }
+.tag--orange { background: var(--ty-orange-strong); color: #fff; } /* 흰 글자 4.62:1 */
+
+.crumb { font-size: 15px; }
+.crumb [aria-current="page"] { color: var(--ty-ink); }
+
+/* 판정서 샘플 목업 안 글씨 — 9.5~12.5px → 11~13px로 올려 읽히게 */
+.mini-head b { font-size: 13px; letter-spacing: -0.015em; }
+.mini-head span { font-size: 11.5px; letter-spacing: 0; }
+.mini-row { font-size: 12px; line-height: 1.45; }
+.mini-k { font-size: 11px; letter-spacing: 0; }
+.mini-box { padding: 8px 11px; }
+
+.demo-label { font-size: 15.5px; color: var(--muted); }
+.demo-note { font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.btn-line { font-weight: 700; }
+.btn { letter-spacing: -0.01em; }
+.btn-sm { letter-spacing: -0.01em; }
+.nav a { letter-spacing: -0.01em; }
+
+/* 면책·법적 문구: 최소 15px, 넉넉한 행간 */
+.demo-fine,
+.as-fine,
+.ask-fine,
+.art-fine,
+.legal-foot,
+.foot-fine,
+.mix-note,
+.samples-note {
+  font-size: 15px;
+  line-height: 1.68;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+}
+.ask-fine { color: #EAD9B6; } /* 딥그린 바탕 7.38:1 */
+.demo-fine, .as-fine { color: var(--muted); }
+
+/* 준비 중 자리(.ph) — 점선 대신 옅은 골드 칩으로 "여기 채울 자리" 표시 */
+.ph {
+  color: var(--ty-orange-ink);
+  font-weight: 600;
+  border-bottom: 0;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: rgba(245, 174, 27, 0.24);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cta .ph { color: #fff; background: rgba(255, 255, 255, 0.16); }
+
+/* ── 6. 버튼·링크·폼: 대비 4.5:1 이상 ────────────────────────────────── */
+/* 흰 글자 / 주황 #E96E0D = 3.13:1 → 같은 계열 깊은 주황 #C05508 = 4.62:1 */
+.btn {
+  background: var(--ty-orange-strong);
+  border-color: var(--ty-orange-strong);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+.btn:hover { background: var(--ty-orange-ink); border-color: var(--ty-orange-ink); }
+
+/* 원본의 변형 버튼 색을 같은 특이도로 다시 못 박음(덧입히기 순서 때문) */
+.btn-line {
+  background: var(--white);
+  color: var(--ty-green);
+  border-color: rgba(44, 71, 44, 0.42);
+}
+.btn-line:hover { background: var(--green-soft); border-color: var(--ty-green); }
+
+.btn-sm { background: var(--green); border-color: var(--green); }
+.btn-sm:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+.btn-white { background: #fff; border-color: #fff; color: var(--ty-green); }
+.btn-white:hover { background: var(--green-soft); border-color: var(--green-soft); }
+
+.btn-ghost { background: transparent; border-color: rgba(255, 255, 255, 0.65); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
+
+.hero-link, .cta-link, .inline-link a, .as-consent-links a, .legal-body a, .art-body a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.hero-link:hover, .cta-link:hover, .inline-link a:hover { text-decoration-thickness: 2px; }
+
+/* 폼 입력창 — 글자·라벨 또렷하게, 테두리와 포커스 링 보강 */
+.as-field span { font-size: 16.5px; letter-spacing: -0.01em; }
+.as-field select,
+.as-field input {
+  font-family: var(--ty-sans);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ty-ink);
+  border-color: rgba(44, 71, 44, 0.34);
+}
+.as-field select:focus,
+.as-field input:focus {
+  outline: none;
+  border-color: var(--ty-orange-strong);
+  box-shadow: 0 0 0 3px rgba(233, 110, 13, 0.22);
+}
+.as-field select::placeholder,
+.as-field input::placeholder { color: #6f6259; opacity: 1; }
+.as-guide { font-size: 15.5px; line-height: 1.62; color: var(--muted); }
+.as-guide--warn { color: var(--ty-orange-ink); font-weight: 600; }
+.as-drop { font-size: 18px; letter-spacing: -0.01em; }
+
+/* 동의(법적) 문구 — 14px → 14.5px, 제목 15px */
+.as-consent { font-size: 14.5px; line-height: 1.62; color: var(--muted); }
+.as-consent-t { font-size: 15px; letter-spacing: -0.01em; }
+.as-consent-d { margin-top: 2px; }
+.as-status { font-size: 15px; color: var(--muted); }
+.as-empty { font-size: 16px; line-height: 1.55; }
+.as-ev { font-size: 14px; line-height: 1.45; }
+.as-flag, .as-hold { font-size: 15.5px; line-height: 1.6; }
+.as-hold { border-left-color: #8a6200; } /* 장식 테두리(글자 아님) */
+
+/* 표·목록 */
+.as-table { font-size: 16.5px; line-height: 1.5; }
+.art-toc a { font-size: 14.5px; line-height: 1.5; }
+.art-toc-rel a { font-size: 14px; }
+.legal-toc a { font-size: 15.5px; line-height: 1.55; }
+
+/* ── 7. 세부 글(아티클)·법률 문서 ───────────────────────────────────── */
+.art-body h2 {
+  font-family: var(--ty-serif);
+  font-size: 26px;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--ty-green);
+}
+.art-body h3 { font-size: 20px; letter-spacing: -0.02em; }
+.art-body p, .art-body li { font-size: 18px; line-height: 1.82; letter-spacing: -0.01em; }
+.art-body .callout, .art-body .callout p { font-size: 16.5px; line-height: 1.68; }
+.art-body .callout b { color: var(--ty-orange-ink); }
+.callout--green b { color: var(--ty-green); }
+
+/* 아티클 본문 안 딥그린 CTA 상자(.ask-box--slim) 복구 —
+   원본에서는 .art-body h2 / .art-body p / .art-body a 가 상자 안 글자색을 덮어써
+   초록 바탕에 초록·먹색 글씨가 되어 읽히지 않았다. 상자 안에서는 흰색·크림색으로 못 박음. */
+.art-body .ask-box h2 {
+  font-family: var(--ty-serif);
+  font-size: clamp(21px, 2.1vw, 25px);
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.art-body .ask-box p {
+  margin-top: 8px;
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: #F6E7C6; /* 딥그린 바탕 8.39:1 */
+}
+.art-body .ask-box .ask-list li { font-size: 16px; color: #fff; }
+.art-body .ask-box .ask-fine { font-size: 14.5px; color: #EAD9B6; }
+.art-body .ask-box a.btn,
+.art-body .ask-box .btn-white {
+  color: var(--ty-green);
+  text-decoration: none;
+}
+.art-body .ask-box p a { text-decoration: underline; }
+
+.legal-body h2 {
+  font-family: var(--ty-serif);
+  font-size: 23px;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: var(--ty-green);
+}
+.legal-body h3 { font-size: 18.5px; }
+.legal-body p, .legal-body li { font-size: 17px; line-height: 1.78; letter-spacing: -0.008em; }
+.legal-note { font-size: 16px; line-height: 1.66; }
+.legal-table { font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.legal-table th, .legal-table td { line-height: 1.6; }
+.legal-back { font-size: 17px; }
+
+/* 푸터 — 사업자 정보 라벨/값 구분 */
+.biz dt { font-size: 15.5px; color: var(--muted); }
+.biz dd { font-size: 16px; letter-spacing: -0.005em; }
+.foot-col h4 { font-size: 17px; letter-spacing: -0.01em; }
+.foot-col a { font-size: 16.5px; }
+.foot-soon { font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.foot-bottom { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.foot-tag { font-size: 16px; color: var(--muted); }
+
+/* 장식이 아닌 글자 선택 시 하이라이트 */
+::selection { background: var(--ty-gold); color: var(--ty-ink); }
+
+/* ── 8. 좁은 화면: clamp() 유동 타이포 ──────────────────────────────── */
+@media (max-width: 620px) {
+  body {
+    font-size: 18px;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7.6vw, 38px);
+    line-height: 1.24;
+    letter-spacing: -0.016em;
+  }
+  .sec-head h2,
+  .judge-copy h2 {
+    font-size: clamp(25px, 6.9vw, 33px);
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+  }
+  .page-head h1 { font-size: clamp(26px, 7.2vw, 35px); line-height: 1.26; }
+  .legal-head h1 { font-size: clamp(25px, 6.9vw, 33px); }
+  .cta h2 { font-size: clamp(26px, 7.2vw, 35px); }
+  .ask-box h2 { font-size: clamp(22px, 6vw, 29px); }
+  .ask-box--slim h2 { font-size: 21px; }
+
+  .sec-head h2::after,
+  .judge-copy h2::after,
+  .page-head h1::after { width: 38px; height: 4px; margin-top: 11px; }
+
+  .lead { font-size: 18.5px; line-height: 1.58; letter-spacing: -0.012em; }
+  .sec-lead { font-size: 17.5px; line-height: 1.62; }
+
+  .fact b { font-size: 21px; letter-spacing: -0.02em; }
+  .fact span { font-size: 15.5px; }
+
+  .btn { font-size: 19px; letter-spacing: -0.01em; }
+  .btn-sm { font-size: 15px; }
+
+  .art-body h2 { font-size: 22.5px; line-height: 1.38; }
+  .art-body h3 { font-size: 18.5px; }
+  .art-body p, .art-body li { font-size: 17px; line-height: 1.78; }
+  .art-body .ask-box h2 { font-size: 20px; }
+  .art-body .ask-box p { font-size: 15.5px; }
+  .legal-body h2 { font-size: 20.5px; }
+  .legal-body p, .legal-body li { font-size: 16px; line-height: 1.74; }
+
+  .demo-fine, .as-fine, .ask-fine, .art-fine, .foot-fine { font-size: 14.5px; line-height: 1.62; }
+  .as-consent { font-size: 14px; line-height: 1.6; }
+  .as-consent-t { font-size: 14.5px; }
+  .as-guide { font-size: 15px; }
+  .mini-head b { font-size: 13px; }
+  .mini-head span { font-size: 11.5px; }
+  .mini-row { font-size: 12px; }
+  .mini-k { font-size: 11px; }
+  .mini-amt { font-size: 18.5px; }
+  .as-range { font-size: clamp(30px, 8.4vw, 36px); }
+  .as-done { font-size: 23px; }
+  .hero-note { font-size: 15.5px; line-height: 1.55; }
+  .hero-link { font-size: 17px; }
+  .eyebrow { font-size: 14px; }
+  .tag { font-size: 13px; }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: clamp(25px, 7.4vw, 30px); }
+  .sec-head h2, .judge-copy h2 { font-size: clamp(23px, 6.6vw, 28px); }
+  .page-head h1 { font-size: clamp(23px, 6.8vw, 29px); }
+  .cta h2 { font-size: clamp(23px, 6.8vw, 30px); }
+  .btn { font-size: 18px; }
+}

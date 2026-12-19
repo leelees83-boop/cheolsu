@@ -543,3 +543,16 @@ main [id] {
 .as-phase--info.on{display:block;animation:asPhaseIn .28s ease both}
 @keyframes asPhaseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.as-phase--info.on{animation:none}}
+
+/* ── 팝업 사진 선택 버튼 강조 ── */
+.assess-modal .as-drop{
+  border:2.5px dashed #c05508;
+  background:#fff5e6;
+  color:#8f3d05;
+  min-height:86px;
+  font-size:18px;
+  letter-spacing:-0.01em;
+  margin-bottom:6px;
+}
+.assess-modal .as-drop:hover:not(:disabled){background:#ffe9c8;border-color:#a34505}
+.assess-modal .as-drop:focus-visible{outline:3px solid rgba(192,85,8,.45);outline-offset:2px}

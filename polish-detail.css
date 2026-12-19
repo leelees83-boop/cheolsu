@@ -546,7 +546,7 @@ main [id] {
 
 /* ── 팝업 사진 선택 버튼 강조 ── */
 .assess-modal .as-drop{
-  border:2.5px dashed #c05508;
+  border:4px dashed #c05508;
   background:#fff5e6;
   color:#8f3d05;
   min-height:94px;

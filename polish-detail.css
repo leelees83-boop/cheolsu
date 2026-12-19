@@ -549,8 +549,9 @@ main [id] {
   border:2.5px dashed #c05508;
   background:#fff5e6;
   color:#8f3d05;
-  min-height:86px;
-  font-size:18px;
+  min-height:94px;
+  font-size:22px;
+  line-height:1.25;
   letter-spacing:-0.01em;
   margin-bottom:6px;
 }

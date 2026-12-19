@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="img/logo-mark.png">
 <link rel="stylesheet" href="style.css?v=20261218-4">
-<link rel="stylesheet" href="polish-typo.css?v=20261220-1">
-<link rel="stylesheet" href="polish-detail.css?v=20261220-1">
+<link rel="stylesheet" href="polish-typo.css?v=20261220-2">
+<link rel="stylesheet" href="polish-detail.css?v=20261220-2">
 </head>
 <body id="top">
 
@@ -28,7 +28,7 @@
       <img class="brand-logo" src="img/logo-mark.png" width="44" height="44" alt="">
       <span class="brand-name">철수 바로 정리</span>
     </a>
-    <a class="btn btn-sm" href="#judgment">무료 판정서 신청</a>
+    <a class="btn btn-sm" href="#assess">무료 판정서 신청</a>
   </div>
 </header>
 
@@ -41,7 +41,7 @@
         <h1>상가를 비워야 하나요?<br>사진 다섯 장이면 됩니다</h1>
         <p class="lead">군산 상가 정리, 원상복구 비용부터 <strong>A4 한 장</strong></p>
         <div class="cta-row">
-          <a class="btn btn-lg" href="#judgment">무료 판정서 신청</a>
+          <a class="btn btn-lg" href="#assess">무료 판정서 신청</a>
         </div>
         <p class="hero-note">판정서는 사진을 받은 뒤 30분 ~ 24시간 안에 보내 드립니다. 받아 보는 데 드는 비용은 없습니다.</p>
         <a class="hero-link" href="#judgment">판정서에 무엇이 담기는지 먼저 보기</a>
@@ -337,7 +337,10 @@
   </section>
 
   <!-- ④-2 사진 접수 -->
-  <section id="assess" class="sec sec--off">
+  <section id="assess" class="assess-modal" aria-label="무료 판정서 신청">
+    <a class="am-back" href="#top" aria-label="닫기"></a>
+    <div class="am-panel" role="dialog" aria-modal="true" aria-label="무료 판정서 신청">
+    <a class="am-x" href="#top" aria-label="닫기">닫기</a>
     <div class="wrap">
       <div class="sec-head">
         <h2>사진을 올리고 판정서를 받으세요</h2>
@@ -345,73 +348,78 @@
       </div>
       <div class="as-box">
         <div class="as-form">
-          <div class="as-row">
-            <label class="as-field"><span>업종</span>
-              <select id="as-type"><option>식당</option><option>카페</option><option>주점</option><option>소매점</option><option>사무실</option><option>기타</option></select>
-            </label>
-            <label class="as-field"><span>평수 (전용)</span>
-              <input id="as-area" type="number" min="3" max="200" inputmode="numeric" placeholder="예: 20">
-            </label>
+          <div class="as-phase as-phase--photo">
+            <p class="as-guide">찍어 주실 곳 — 입구 정면 · 안에서 밖으로 전경 · 밖에서 안으로 전경 · 천장 · 바닥 · 주방/설비 · 화장실 · 간판 · 전기 분전반</p>
+            <p class="as-guide as-guide--warn">사람 얼굴, 임대차계약서, 전화번호, 신분증 등 불필요한 개인정보가 드러나지 않게 찍어 주세요. 사진에 찍힌 개인정보는 가려서 올려 주셔도 됩니다.</p>
+            <button type="button" class="as-drop" id="as-drop">사진 · 동영상 선택</button>
+            <input id="as-file" type="file" accept="image/*,video/*" multiple hidden>
+            <div class="as-thumbs" id="as-thumbs"></div>
+            <p class="as-count" id="as-count">0 / 5장</p>
           </div>
-          <div class="as-row">
-            <label class="as-field"><span>층</span>
-              <select id="as-floor"><option>1층</option><option>2층 이상</option><option>지하</option></select>
-            </label>
-            <label class="as-field"><span>엘리베이터</span>
-              <select id="as-elevator"><option>없음</option><option>있음</option></select>
-            </label>
-          </div>
-          <div class="as-row as-row--one">
-            <label class="as-field"><span>원하는 범위</span>
-              <select id="as-scope"><option value="철거">철거만 (뜯고 치우기)</option><option value="원상복구">원상복구 (마감까지)</option></select>
-            </label>
-          </div>
-          <div class="as-row">
-            <label class="as-field"><span>이름 (선택)</span>
-              <input id="as-name" type="text" maxlength="20" autocomplete="name">
-            </label>
-            <label class="as-field"><span>휴대폰 번호</span>
-              <input id="as-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
-            </label>
-          </div>
-          <p class="as-guide">찍어 주실 곳 — 입구 정면 · 안에서 밖으로 전경 · 밖에서 안으로 전경 · 천장 · 바닥 · 주방/설비 · 화장실 · 간판 · 전기 분전반</p>
-          <p class="as-guide as-guide--warn">사람 얼굴, 임대차계약서, 전화번호, 신분증 등 불필요한 개인정보가 드러나지 않게 찍어 주세요. 사진에 찍힌 개인정보는 가려서 올려 주셔도 됩니다.</p>
-          <button type="button" class="as-drop" id="as-drop">사진 · 동영상 선택</button>
-          <input id="as-file" type="file" accept="image/*,video/*" multiple hidden>
-          <div class="as-thumbs" id="as-thumbs"></div>
-          <label class="as-hp" aria-hidden="true">웹사이트 주소<input id="as-hp" type="text" tabindex="-1" autocomplete="off"></label>
-          <div class="as-agree" role="group" aria-label="개인정보 수집 및 동의">
-            <div class="as-consent">
-              <input id="as-consent" type="checkbox">
-              <div class="as-consent-body">
-                <label for="as-consent">
-                  <span class="as-consent-t">[필수] 개인정보 수집·이용 동의</span>
-                  <span class="as-consent-d">수집 항목: 휴대폰 번호, 상가 정보(업종·평수·층·엘리베이터·원하는 범위), 현장 사진·동영상, 선택 입력 시 이름 · 이용 목적: 예상 원상복구 비용 분석(AI 분석 포함) 및 상담 연결, 판정서 작성·발송 · 보유 기간: 접수 후 60일 뒤 파기<br>동의를 거부할 권리가 있으며, 거부하시면 판정서 발급과 상담 연결이 제한됩니다.</span>
-                </label>
-                <p class="as-consent-links"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="terms.html" target="_blank" rel="noopener">서비스 이용약관</a></p>
+          <div class="as-phase as-phase--info" id="as-info">
+            <div class="as-row">
+              <label class="as-field"><span>업종</span>
+                <select id="as-type"><option>식당</option><option>카페</option><option>주점</option><option>소매점</option><option>사무실</option><option>기타</option></select>
+              </label>
+              <label class="as-field"><span>평수 (전용)</span>
+                <input id="as-area" type="number" min="3" max="200" inputmode="numeric" placeholder="예: 20">
+              </label>
+            </div>
+            <div class="as-row">
+              <label class="as-field"><span>층</span>
+                <select id="as-floor"><option>1층</option><option>2층 이상</option><option>지하</option></select>
+              </label>
+              <label class="as-field"><span>엘리베이터</span>
+                <select id="as-elevator"><option>없음</option><option>있음</option></select>
+              </label>
+            </div>
+            <div class="as-row as-row--one">
+              <label class="as-field"><span>원하는 범위</span>
+                <select id="as-scope"><option value="철거">철거만 (뜯고 치우기)</option><option value="원상복구">원상복구 (마감까지)</option></select>
+              </label>
+            </div>
+            <div class="as-row">
+              <label class="as-field"><span>이름 (선택)</span>
+                <input id="as-name" type="text" maxlength="20" autocomplete="name">
+              </label>
+              <label class="as-field"><span>휴대폰 번호</span>
+                <input id="as-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+              </label>
+            </div>
+            <label class="as-hp" aria-hidden="true">웹사이트 주소<input id="as-hp" type="text" tabindex="-1" autocomplete="off"></label>
+            <div class="as-agree" role="group" aria-label="개인정보 수집 및 동의">
+              <div class="as-consent">
+                <input id="as-consent" type="checkbox">
+                <div class="as-consent-body">
+                  <label for="as-consent">
+                    <span class="as-consent-t">[필수] 개인정보 수집·이용 동의</span>
+                    <span class="as-consent-d">수집 항목: 휴대폰 번호, 상가 정보(업종·평수·층·엘리베이터·원하는 범위), 현장 사진·동영상, 선택 입력 시 이름 · 이용 목적: 예상 원상복구 비용 분석(AI 분석 포함) 및 상담 연결, 판정서 작성·발송 · 보유 기간: 접수 후 60일 뒤 파기<br>동의를 거부할 권리가 있으며, 거부하시면 판정서 발급과 상담 연결이 제한됩니다.</span>
+                  </label>
+                  <p class="as-consent-links"><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="terms.html" target="_blank" rel="noopener">서비스 이용약관</a></p>
+                </div>
+              </div>
+              <div class="as-consent">
+                <input id="as-thirdparty" type="checkbox">
+                <div class="as-consent-body">
+                  <label for="as-thirdparty">
+                    <span class="as-consent-t">[선택] 협력업체 연결을 위한 개인정보 제3자 제공 동의</span>
+                    <span class="as-consent-d">현장 확인과 견적 안내를 위해 상가 정보, 연락처(휴대폰 번호·이름), 현장 사진을 협력업체에 제공합니다. 동의하지 않으셔도 판정서를 받아 보실 수 있으며, 이 경우 협력업체 연결은 제한됩니다.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="as-consent">
+                <input id="as-marketing" type="checkbox">
+                <div class="as-consent-body">
+                  <label for="as-marketing">
+                    <span class="as-consent-t">[선택] 광고성 정보(문자) 수신 동의</span>
+                    <span class="as-consent-d">이벤트·혜택 등 광고성 정보를 문자로 보내 드립니다. 동의하지 않아도 서비스 이용에는 불이익이 없습니다.</span>
+                  </label>
+                </div>
               </div>
             </div>
-            <div class="as-consent">
-              <input id="as-thirdparty" type="checkbox">
-              <div class="as-consent-body">
-                <label for="as-thirdparty">
-                  <span class="as-consent-t">[선택] 협력업체 연결을 위한 개인정보 제3자 제공 동의</span>
-                  <span class="as-consent-d">현장 확인과 견적 안내를 위해 상가 정보, 연락처(휴대폰 번호·이름), 현장 사진을 협력업체에 제공합니다. 동의하지 않으셔도 판정서를 받아 보실 수 있으며, 이 경우 협력업체 연결은 제한됩니다.</span>
-                </label>
-              </div>
-            </div>
-            <div class="as-consent">
-              <input id="as-marketing" type="checkbox">
-              <div class="as-consent-body">
-                <label for="as-marketing">
-                  <span class="as-consent-t">[선택] 광고성 정보(문자) 수신 동의</span>
-                  <span class="as-consent-d">이벤트·혜택 등 광고성 정보를 문자로 보내 드립니다. 동의하지 않아도 서비스 이용에는 불이익이 없습니다.</span>
-                </label>
-              </div>
-            </div>
+            <button type="button" class="btn btn-mid as-go" id="as-go" disabled>판정서 신청하기</button>
+            <p class="as-status" id="as-status" aria-live="polite"></p>
           </div>
-          <button type="button" class="btn btn-mid as-go" id="as-go" disabled>판정서 신청하기</button>
-          <p class="as-status" id="as-status" aria-live="polite"></p>
         </div>
         <div class="as-out" id="as-out">
           <p class="as-step"><b>1</b> 사진을 올리면 판정서 초안이 만들어집니다</p>
@@ -420,6 +428,7 @@
           <p class="as-fine">본 판정서는 현장 사진을 기반으로 작성한 참고용 예상 비용 분석 자료이며, 법률 자문·공인 감정·확정 견적 또는 원상복구 의무에 대한 법적 판단을 제공하지 않습니다. 사진에는 상가 내부만 나오게 찍어 주세요.</p>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -478,5 +487,20 @@
 </footer>
 
 <script src="assess.js?v=20261218-4" defer></script>
+<script>
+(function(){
+  var f=document.getElementById('as-file'), info=document.getElementById('as-info'), cnt=document.getElementById('as-count');
+  if(!f||!info) return;
+  function upd(){
+    var n=(f.files||[]).length;
+    if(cnt) cnt.textContent=n+' / 5장';
+    var on=n>=5;
+    if(on && !info.classList.contains('on')){ info.classList.add('on'); setTimeout(function(){ info.scrollIntoView({block:'center',behavior:'smooth'}); },60); }
+    if(!on) info.classList.remove('on');
+  }
+  f.addEventListener('change', upd);
+  upd();
+})();
+</script>
 </body>
 </html>

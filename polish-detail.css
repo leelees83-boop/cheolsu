@@ -522,3 +522,24 @@ main [id] {
     transform: none !important;
   }
 }
+
+/* ── 무료 판정서 신청 팝업 ── */
+.assess-modal{display:none}
+.assess-modal:target{display:block;position:fixed;inset:0;z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(26,22,16,.62)}
+.am-back{position:fixed;inset:0;display:block}
+.am-panel{position:relative;z-index:1;width:min(940px,calc(100% - 32px));margin:5vh auto 7vh;background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.3);padding:26px 26px 30px}
+.am-panel>.wrap{max-width:none;padding-left:0;padding-right:0}
+.am-panel .sec-head{margin-top:6px;padding-right:44px}
+.am-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#f1ece1;color:#4a4237;font-size:0;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:2}
+.am-x::before{content:"\00d7";font-size:24px;line-height:1}
+.am-x:hover,.am-x:focus-visible{background:#e6dcc9}
+@media (max-width:620px){
+  .am-panel{width:100%;margin:0;border-radius:0;min-height:100vh;padding:64px 16px 28px}
+}
+
+/* ── 신청 폼 2단계 (사진 먼저 → 정보) ── */
+.as-count{margin:10px 0 0;font-size:13px;color:#7a6f5f;font-variant-numeric:tabular-nums}
+.as-phase--info{display:none}
+.as-phase--info.on{display:block;animation:asPhaseIn .28s ease both}
+@keyframes asPhaseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.as-phase--info.on{animation:none}}

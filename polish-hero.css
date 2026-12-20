@@ -1,0 +1,67 @@
+/* 철수 바로 정리 — 첫 화면 제목 연출 (index.html 전용) */
+:root{
+  --ty-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --ty-ink: #221c18;
+}
+
+/* ==========================================================================
+   첫 화면 제목 — 듀오톤 강조형 (2026-12-20 적용)
+   첫 줄은 가볍게(중간 굵기·작게), 둘째 줄은 아주 굵게.
+   핵심어 "다섯 장" 한 곳에만 브랜드 오렌지 잉크 + 골드 형광펜 밑줄.
+   ========================================================================== */
+.hero h1 {
+  font-family: var(--ty-sans);
+  font-weight: 800;
+  font-size: clamp(31px, 4.3vw, 62px);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  color: var(--ty-ink);
+  text-wrap: initial;
+}
+.hero h1 .hv1-l1 {
+  display: inline-block;
+  font-size: 0.63em;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  color: var(--ty-ink);
+  word-break: keep-all;
+}
+.hero h1 .hv1-l2 {
+  font-weight: 800;
+  letter-spacing: -0.048em;
+}
+.hero h1 .hv1-key {
+  /* 골드 형광펜 띠 위에서도 4.5:1 이상이 나오도록 --accent-ink(#A84A05)보다 한 단계 진한 같은 계열 주황 */
+  color: #8C3C03; /* 크림 바탕 7.25:1 / 골드 띠(60%) 위 5.1:1 */
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
+  border-radius: 4px;
+  background-image: linear-gradient(
+    transparent 63%,
+    rgba(245, 174, 27, 0.6) 63%,
+    rgba(245, 174, 27, 0.6) 94%,
+    transparent 94%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 620px) {
+  .hero h1 {
+    font-size: clamp(28px, 7.7vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .hero h1 .hv1-l1 {
+    font-size: 0.66em;
+    letter-spacing: -0.01em;
+  }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: clamp(24px, 7.6vw, 32px); }
+}

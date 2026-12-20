@@ -566,3 +566,28 @@ main [id] {
 .hero-fig.hero-mark{flex-direction:column;align-items:stretch}
 .hero-fig .hero-link{display:block;width:100%;text-align:center;margin-top:16px;white-space:normal;word-break:keep-all}
 .hero-mark .hero-logo{margin:0 auto}
+
+/* ── 상황별 안내(#service) 배경: 제주 풀색 ── */
+#service.sec--off{
+  background: linear-gradient(180deg, #2c472c 0%, #233b23 100%);
+  border-top-color: #1f331f;
+  border-bottom-color: #1f331f;
+  box-shadow: none;
+}
+#service .sec-head h2{
+  color: #ffffff;
+}
+#service .sec-head h2::after{
+  background: #f5ae1b;
+}
+#service .sec-lead{
+  color: rgba(255, 250, 240, 0.9);
+}
+#service .sit{
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px -18px rgba(10, 20, 10, 0.5);
+}
+#service .sit:hover{
+  box-shadow: 0 16px 32px -18px rgba(10, 20, 10, 0.62);
+}

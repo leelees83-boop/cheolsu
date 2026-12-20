@@ -678,3 +678,20 @@ h1, h2{
   .art-body h2{ font-size: 24px; line-height: 1.34; }
   .legal-body h2{ font-size: 22px; line-height: 1.36; }
 }
+
+/* ── 제주 풀색 구간(#service) 제목: 흰 글씨 + 핵심어 한 단어 골드 강조 ── */
+#service .sec-head h2{
+  color: #ffffff;
+}
+#service .sec-head h2 .hl{
+  color: #1f1a14;
+  background-image: linear-gradient(
+    transparent 10%,
+    #f5ae1b 10%,
+    #f5ae1b 94%,
+    transparent 94%
+  );
+  padding: 0 0.16em;
+  margin: 0 0.02em;
+  border-radius: 6px;
+}

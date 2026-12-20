@@ -82,7 +82,7 @@
     const fd = new FormData();
     fd.append("area", String(area));
     fd.append("businessType", $("as-type").value);
-    fd.append("name", $("as-name").value.trim());
+    fd.append("name", ""); // 이름 입력칸 제거(2026-12-20 지시)
     fd.append("phone", phone);
     fd.append("tenantPhone", $("as-tenant").value.replace(/[^0-9]/g, ""));
     fd.append("consent", "yes");

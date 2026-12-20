@@ -100,7 +100,7 @@
       const box = el("div");
       box.append(el("p", "접수됐습니다", "as-done"),
         el("p", `접수번호 ${data.id}`, "as-sub"),
-        el("p", "협력업체 확인을 거쳐 30분 ~ 24시간 안에 판정서를 문자로 보내 드립니다.", "as-step"));
+        el("p", "협력업체 확인을 거쳐 30분 ~ 3시간 안에 판정서를 문자로 보내 드립니다.", "as-step"));
       $("as-out").replaceChildren(box);
       images = []; refresh(); status("");
       box.scrollIntoView({ behavior: "smooth", block: "start" });

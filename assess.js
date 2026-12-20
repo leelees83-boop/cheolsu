@@ -84,6 +84,7 @@
     fd.append("businessType", $("as-type").value);
     fd.append("name", $("as-name").value.trim());
     fd.append("phone", phone);
+    fd.append("tenantPhone", $("as-tenant").value.replace(/[^0-9]/g, ""));
     fd.append("consent", "yes");
     fd.append("thirdParty", $("as-thirdparty").checked ? "yes" : "no");
     fd.append("marketing", $("as-marketing").checked ? "yes" : "no");

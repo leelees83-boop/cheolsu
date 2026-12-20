@@ -631,3 +631,31 @@ main [id] {
 }
 .brand-name .bn-a{ color: #2c472c; }
 .brand-name .bn-b{ color: #b4530a; }
+
+/* ── 파트 제목 서체·크기: 프리텐다드 800로 통일, 크게 ── */
+.sec-head h2,
+.judge-copy h2,
+.page-head h1,
+.legal-head h1{
+  font-family: var(--ty-sans);
+  font-weight: 800;
+  letter-spacing: -0.034em;
+  line-height: 1.24;
+  word-break: keep-all;
+}
+.sec-head h2,
+.judge-copy h2{ font-size: clamp(31px, 3.5vw, 48px); }
+.page-head h1,
+.legal-head h1{ font-size: clamp(32px, 3.7vw, 50px); }
+@media (max-width: 760px){
+  .sec-head h2,
+  .judge-copy h2{ font-size: clamp(27px, 7.3vw, 36px); line-height: 1.26; }
+  .page-head h1,
+  .legal-head h1{ font-size: clamp(28px, 7.6vw, 38px); line-height: 1.26; }
+}
+@media (max-width: 380px){
+  .sec-head h2,
+  .judge-copy h2{ font-size: clamp(25px, 7vw, 30px); }
+  .page-head h1,
+  .legal-head h1{ font-size: clamp(25px, 7.1vw, 31px); }
+}

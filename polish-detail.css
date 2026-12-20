@@ -621,3 +621,13 @@ main [id] {
 #service .sec-head h2{
   color: #221c18;
 }
+
+/* ── 최상단 워드마크: 프리텐다드 800 + 2톤 ── */
+.brand-name{
+  font-family: var(--ty-sans);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  font-size: 22px;
+}
+.brand-name .bn-a{ color: #2c472c; }
+.brand-name .bn-b{ color: #b4530a; }

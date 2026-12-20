@@ -561,3 +561,8 @@ main [id] {
 /* ── 첫 화면 안내 링크를 로고 그림 아래로 ── */
 .hero-fig .hero-link{display:block;text-align:center;margin-top:14px}
 @media (max-width:620px){.hero-fig .hero-link{margin-top:10px;font-size:16.5px}}
+
+/* 첫 화면: 로고 그림 아래로 링크를 완전히 내림 */
+.hero-fig.hero-mark{flex-direction:column;align-items:stretch}
+.hero-fig .hero-link{display:block;width:100%;text-align:center;margin-top:16px;white-space:normal;word-break:keep-all}
+.hero-mark .hero-logo{margin:0 auto}

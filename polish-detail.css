@@ -591,3 +591,33 @@ main [id] {
 #service .sit:hover{
   box-shadow: 0 16px 32px -18px rgba(10, 20, 10, 0.62);
 }
+
+/* ── 파트 제목 골드 형광펜 (1번 시안 계열, 두껍게) ── */
+.sec-head h2 .hl,
+.judge-copy h2 .hl,
+.page-head h1 .hl,
+.legal-head h1 .hl{
+  background-image: linear-gradient(
+    transparent 38%,
+    rgba(245, 174, 27, 0.62) 38%,
+    rgba(245, 174, 27, 0.62) 98%,
+    transparent 98%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.14em;
+  margin: 0 -0.14em;
+  border-radius: 5px;
+}
+.sec-head h2,
+.judge-copy h2,
+.page-head h1{
+  font-weight: 800;
+  letter-spacing: -0.032em;
+}
+/* 제주 풀색 구간은 형광펜 위에서 읽히도록 글자를 짙게 */
+#service .sec-head h2{
+  color: #221c18;
+}

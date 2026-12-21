@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 유입 경로(ref) 저장: ?ref= 값(영문·숫자·-·_ 20자 이내)이 올 때만 sessionStorage에 갈아 둔다 */
+(function(){try{var r=new URLSearchParams(location.search).get("ref");if(r&&/^[A-Za-z0-9_-]{1,20}$/.test(r))sessionStorage.setItem("ref_code",r);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>원상복구 비용 — 철수 바로 정리</title>
@@ -305,5 +307,10 @@
   </div>
 </footer>
 
+<script>/* 판정서 신청 링크에 ref 이어 붙이기 (이미 ref가 있으면 그대로) */
+(function(){try{var r=sessionStorage.getItem("ref_code");if(!r||!/^[A-Za-z0-9_-]{1,20}$/.test(r))return;
+document.querySelectorAll('a[href^="index.html"]').forEach(function(a){var h=a.getAttribute("href");
+if(!(h.indexOf("index.html#assess")===0||a.textContent.indexOf("판정서 신청")>-1))return;if(/[?&]ref=/.test(h))return;
+var i=h.indexOf("#"),b=i<0?h:h.slice(0,i),t=i<0?"":h.slice(i);a.setAttribute("href",b+(b.indexOf("?")<0?"?":"&")+"ref="+encodeURIComponent(r)+t);});}catch(e){}})();</script>
 </body>
 </html>

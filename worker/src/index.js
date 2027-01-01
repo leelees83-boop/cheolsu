@@ -41,7 +41,18 @@ async function applyUpperCut(db) {
 import { CSH_JS } from "./landing/csh.js";
 import { injectStats } from "./landing/stats.js";
 
-const ADMIN_PATH = "/g7k2q9m4x";
+// 관리자 주소는 코드에 적지 않고 Cloudflare 시크릿 ADMIN_PATH 에서만 읽는다.
+// 값이 없거나 형식이 틀리면 관리자 화면은 열리지 않는다 (옛 주소로 돌아가지 않음).
+// 형식: 영문·숫자·-·_ 12~64자 (앞의 / 는 있어도 없어도 됨)
+const ADMIN_RESERVED = /^(api|c|r|q|img|estimate|interior|admin|index|csh|assess|style|privacy|terms|cost|info)(\b|[-_.]|$)/i;
+function adminPath(env) {
+  const v = String((env && env.ADMIN_PATH) || "").trim().replace(/^\/+/, "").replace(/\/+$/, "");
+  if (!/^[A-Za-z0-9_-]{12,64}$/.test(v) || ADMIN_RESERVED.test(v)) return "";
+  return "/" + v;
+}
+// 관리자 화면 HTML에만 주소를 넣어 공통 메뉴(csh.js)가 관리자 메뉴를 그리게 한다.
+const adminHtml = (body, base) =>
+  html(typeof body === "string" ? body.replace("</body>", "<script>window.__CSH_ADMIN=" + JSON.stringify(base) + ";</script></body>") : body);
 
 // ── 익명 방문 통계 — stats/{YYYY-MM-DD}(KST 하루) · stats/total(누적). IP·UA·쿠키·개인정보 저장 없음
 const STAT_PAGES = ["home", "estimate", "interior", "cost", "info", "legal"];
@@ -94,7 +105,8 @@ async function statPost(req, env) {
   const ua = req.headers.get("User-Agent") || "";
   if (!ua || BOT_UA.test(ua)) return json({ ok: false, skipped: "bot" }, 200, { ...h, "Cache-Control": "no-store" });
   const ref = req.headers.get("Referer") || "";
-  if (ref.indexOf(ADMIN_PATH) >= 0 || ref.indexOf("noTrack=1") >= 0) return json({ ok: false, skipped: "noTrack" }, 200, { ...h, "Cache-Control": "no-store" });
+  const adm = adminPath(env);
+  if ((adm && ref.indexOf(adm) >= 0) || ref.indexOf("noTrack=1") >= 0) return json({ ok: false, skipped: "noTrack" }, 200, { ...h, "Cache-Control": "no-store" });
   const b = await req.json().catch(() => null);
   if (!b || typeof b !== "object") return json({ error: "bad_body" }, 400, h);
   const page = String(b.page || "").toLowerCase();
@@ -544,9 +556,12 @@ export default {
         const a = await landingAsset(p);
         if (a) return a;
       }
-      if (p === ADMIN_PATH) return html(adminPage(env.GOOGLE_CLIENT_ID || ""));
-      if (p === ADMIN_PATH + "/tracker") return html(trackerPage(env.GOOGLE_CLIENT_ID || ""));
-      if (p === ADMIN_PATH + "/test") return html(testPage());
+      const ADMIN = adminPath(env);
+      if (ADMIN) {
+        if (p === ADMIN) return adminHtml(adminPage(env.GOOGLE_CLIENT_ID || ""), ADMIN);
+        if (p === ADMIN + "/tracker") return adminHtml(trackerPage(env.GOOGLE_CLIENT_ID || ""), ADMIN);
+        if (p === ADMIN + "/test") return adminHtml(testPage(), ADMIN);
+      }
       if (p.startsWith("/api/admin/")) return await admin(req, env, p);
       let m = p.match(/^\/c\/([a-f0-9]{32})$/);
       if (m) return html(contractorPage());

@@ -4,7 +4,9 @@
 export const CSH_JS = `(function(){
   if (document.getElementById('csh')) return;
   var P = location.pathname.replace(/\\/index\\.html$/, '/').replace(/\\/+$/, '') || '/';
-  var isAdmin = P === '/g7k2q9m4x' || P.indexOf('/g7k2q9m4x/') === 0;
+  // 관리자 주소는 서버가 관리자 화면에만 넣어 준다 (공개 화면에는 없음)
+  var A = (typeof window.__CSH_ADMIN === 'string' && /^\\/[A-Za-z0-9_-]+$/.test(window.__CSH_ADMIN)) ? window.__CSH_ADMIN : '';
+  var isAdmin = !!A && (P === A || P.indexOf(A + '/') === 0);
 
   var PUBLIC_ITEMS = [
     ['/', '홈'],
@@ -17,9 +19,9 @@ export const CSH_JS = `(function(){
     ['/info.html', '폐업 정보']
   ];
   var ADMIN_ITEMS = [
-    ['/g7k2q9m4x', '판정서 관리'],
-    ['/g7k2q9m4x/tracker', '접수 트래커'],
-    ['/g7k2q9m4x/test', '견적 테스트']
+    [A, '판정서 관리'],
+    [A + '/tracker', '접수 트래커'],
+    [A + '/test', '견적 테스트']
   ];
 
   function pubOn(h, i) {
@@ -30,7 +32,7 @@ export const CSH_JS = `(function(){
     return P === h || (h !== '/' && P.indexOf(h + '/') === 0);
   }
   function admOn(h) {
-    if (h === '/g7k2q9m4x') return P === '/g7k2q9m4x';
+    if (h === A) return P === A;
     return P === h || P.indexOf(h + '/') === 0;
   }
   function link(h, t, active) {
@@ -122,7 +124,7 @@ export const CSH_JS = `(function(){
       + sep
       + PUBLIC_ITEMS.filter(function(x){ return x[0] !== '/' && x[0] !== '/#assess'; }).map(function(x){ return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('');
     hd.innerHTML = '<div class="in">'
-      + '<a class="brand" href="/g7k2q9m4x"><img src="/img/logo-mark.png" alt=""><b>철수 바로 정리</b><span class="adm-badge">관리자</span></a>'
+      + '<a class="brand" href="' + A + '"><img src="/img/logo-mark.png" alt=""><b>철수 바로 정리</b><span class="adm-badge">관리자</span></a>'
       + '<nav class="nav adm" aria-label="관리자 메뉴">' + admNav + '</nav>'
       + '<div class="util adm-util"></div>'
       + '</div>';

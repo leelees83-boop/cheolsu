@@ -13,5 +13,10 @@ id = "2fff600a9bf34851ade4359257405828"
 
 # 비밀 키와 환경 변수는 코드에 넣지 않고 Cloudflare 대시보드
 # (Settings → Variables and Secrets)에만 설정합니다.
-# 필수 Secrets: ADMIN_TOKEN, FIREBASE_SA (선택: ANTHROPIC_API_KEY)
+# 필수 Secrets: ADMIN_TOKEN, FIREBASE_SA, ADMIN_PATH (선택: ANTHROPIC_API_KEY)
+# ADMIN_PATH 가 없으면 관리자 화면은 열리지 않습니다 (영문·숫자·-·_ 12~64자).
+#
+# Workers Builds 명령
+# - Deploy command (main): npx wrangler deploy
+# - Non-production branch deploy command: npx wrangler versions upload
 # 필수 Vars: ALLOWED_ORIGINS, GOOGLE_CLIENT_ID, ADMIN_EMAILS, PHONE

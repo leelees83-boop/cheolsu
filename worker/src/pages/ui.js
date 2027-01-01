@@ -140,12 +140,12 @@ function zoomable(img){img.onclick=()=>{let z=$("#zoom");if(!z){z=el("div");z.id
 `;
 
 // 관리자 공통 메뉴 바 — 철수 세 화면(판정서 관리·접수 트래커·견적 테스트)이동
-export const ADMIN_NAV = (active = "") => {
+export const ADMIN_NAV = (active = "", base = "") => {
   const it = (key, label, href) => `<a href="${href}"${key === active ? ' class="on"' : ''}>${label}</a>`;
   return `<nav class="ah-nav">`
-    + it("assess", "판정서 관리", "/g7k2q9m4x")
-    + it("tracker", "접수 트래커", "/g7k2q9m4x/tracker")
-    + it("test", "견적 테스트", "/g7k2q9m4x/test")
+    + it("assess", "판정서 관리", base)
+    + it("tracker", "접수 트래커", base + "/tracker")
+    + it("test", "견적 테스트", base + "/test")
     + `<span class="sep"></span>`
     + it("calc", "견적 계산기", "/estimate")
     + it("landing", "홈페이지", "/")

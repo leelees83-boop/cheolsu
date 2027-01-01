@@ -1,6 +1,8 @@
 name = "cheolsu-assess"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+# 대시보드(Settings → Variables and Secrets)에만 설정한 일반 변수를 wrangler deploy가 지우지 않게 보존
+keep_vars = true
 
 [ai]
 binding = "AI"

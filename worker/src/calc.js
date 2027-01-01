@@ -39,13 +39,53 @@ export function summarize(items, meta = {}, { risks = [] } = {}) {
   return { total, flags };
 }
 
+// ── 평수별 평당 단가 보정 (2027-01-01) ──
+// 평수가 들어가는 구간의 행. 보정표가 없거나 평수가 없으면 null (= 보정 꺼짐)
+export function areaCalibRow(area) {
+  const a = Number(area);
+  const tbl = RULES.areaCalib;
+  if (!(a > 0) || !Array.isArray(tbl) || !tbl.length) return null;
+  for (const r of tbl) if (a <= Number(r.maxArea)) return r;
+  return tbl[tbl.length - 1];
+}
+// 시장 비교 밴드 = perPyeong × areaCalibBandMul
+export function areaCalibBand(row) {
+  if (!row) return null;
+  const m = Array.isArray(RULES.areaCalibBandMul) ? RULES.areaCalibBandMul : [0.6, 1.6];
+  return [+(row.perPyeong * m[0]).toFixed(1), +(row.perPyeong * m[1]).toFixed(1)];
+}
+// 총액 중심을 perPyeong × 평수로 맞춘다. 상한 절삭 슬라이더는 cutFrac 로 유지 (50%면 1).
+// 보정이 꺼져 있으면(보정표·평수 없음) null
+export function calibrateArea(total, meta = {}) {
+  const area = Number(meta.area);
+  const row = areaCalibRow(area);
+  if (!row) return null;
+  const target = row.perPyeong * area;
+  const base = 1 - (RULES.totalCut ?? 0.5);
+  const cutFrac = base > 0 ? (1 - (UPPER_CUT || 0)) / base : 1;
+  const w = RULES.areaCalibWidth;
+  let low, high;
+  if (Array.isArray(w) && w.length === 2) {
+    low = target * w[0];
+    high = target + (w[1] - 1) * target * cutFrac;
+  } else { // null: 엔진 범위 비율을 유지한 채 중심만 target 으로
+    const c = ((Number(total?.low) || 0) + (Number(total?.high) || 0)) / 2;
+    const k = c > 0 ? target / c : 1;
+    low = (Number(total?.low) || 0) * k; high = (Number(total?.high) || 0) * k;
+  }
+  if (high < low) high = low;
+  const L = round10(low), H = round10(high);
+  return { total: { low: L, high: H, center: round10((L + H) / 2) }, row, target };
+}
+
 // 견적이 튀는 것을 막는 고정 장치 (사진 판정 + 단가 계산 뒤 마지막에 건다)
 // 1) 항목 상한이 하한의 3배를 넘으면 3배로 자른다 (한 항목이 금액을 통째로 끌고 가는 것 방지)
 // 2) 합계 평당값을 전북 개발 범위 밖으로 벗어나면 그 경계로 당긴다 (지역 밖 금액 차단)
 // 3) 10만 원 단위로 맞춘다 (같은 사진이면 같은 금액)
-export function stabilize(items, total, meta) {
+export function stabilize(items, total, meta, opts = {}) {
   const area = Number(meta.area) || 0;
   const notes = [];
+  const useCalib = opts.areaCalib !== false && !!areaCalibRow(area);
   let low = Number(total.low) || 0, high = Number(total.high) || 0;
   const ratioCap = 3;
   for (const it of items) {
@@ -55,6 +95,11 @@ export function stabilize(items, total, meta) {
     }
   }
   const key = meta.scope === "원상복구" ? "restore" : "demo";
+  if (useCalib) { // 보정이 켜진 판정서: 전북 고정 밴드 검사 대신 평수 구간 평당 단가로 마무리
+    const cal = calibrateArea({ low, high }, meta);
+    notes.push(`평수 구간 평당 ${cal.row.perPyeong}만 원 기준으로 총액을 맞춤`);
+    return { total: cal.total, notes };
+  }
   const band = REGION_BANDS[REGION_BAND_KEY]?.[key];
   if (area > 0 && band) {
     const [bLow, bHigh] = band;
@@ -138,18 +183,22 @@ export function marketCheck(total, meta) {
   const area = Number(meta.area);
   const key = meta.scope === "원상복구" ? "restore" : "demo";
   const perPyeong = { low: +(total.low / area).toFixed(1), high: +(total.high / area).toFixed(1), center: +(total.center / area).toFixed(1) };
-  const band = REGION_BANDS[REGION_BAND_KEY]?.[key];
+  const row = areaCalibRow(area);
+  const band = row ? areaCalibBand(row) : REGION_BANDS[REGION_BAND_KEY]?.[key];
+  const bandName = row ? `평수 구간(~${row.maxArea}평) 평당 ${row.perPyeong}만 원 기준 범위` : "전북 개발 범위";
   const pub = GUNSAN_PUBLIC[key];
   const notes = [];
-  if (band && perPyeong.center < band[0]) notes.push(`평당 중심값이 전북 개발 범위(${band[0]}~${band[1]})보다 낮습니다. 빠진 항목이 없는지 보세요.`);
-  if (band && perPyeong.center > band[1]) notes.push(`평당 중심값이 전북 개발 범위(${band[0]}~${band[1]})보다 높습니다. 중복 항목이 없는지 보세요.`);
+  if (band && perPyeong.center < band[0]) notes.push(`평당 중심값이 ${bandName}(${band[0]}~${band[1]})보다 낮습니다. 빠진 항목이 없는지 보세요.`);
+  if (band && perPyeong.center > band[1]) notes.push(`평당 중심값이 ${bandName}(${band[0]}~${band[1]})보다 높습니다. 중복 항목이 없는지 보세요.`);
   const t = String(meta.businessType || "");
   const similar = PUBLIC_CASES
     .map((c) => ({ ...c, d: Math.abs(c.area - area) / area + (c.type.includes(t) || t.includes(c.type) ? 0 : 0.5) }))
     .filter((c) => Math.abs(c.area - area) / area <= 0.6)
     .sort((a, b) => a.d - b.d).slice(0, 5).map(({ d, ...c }) => c);
   const surveyAvg = t === "식당" || t === "주점" ? SURVEY.byIndustry.음식점 : null;
-  return { perPyeong, band, bandLabel: `전북 ${key === "demo" ? "철거" : "원상복구"} 개발 범위 (D등급)`,
+  return { perPyeong, band,
+    bandLabel: row ? `평수별 평당 단가 보정 밴드 (~${row.maxArea}평 · 평당 ${row.perPyeong}만 원 × ${(RULES.areaCalibBandMul || [0.6, 1.6]).join("~")})` : `전북 ${key === "demo" ? "철거" : "원상복구"} 개발 범위 (D등급)`,
+    calib: row ? { perPyeong: row.perPyeong, maxArea: row.maxArea } : null,
     gunsanPublic: pub, gunsanLabel: `${GUNSAN_PUBLIC.source} (A등급 · 익산·전주 동일가)`,
     similar, survey: { honamAvg: SURVEY.honam, industryAvg: surveyAvg }, notes };
 }

@@ -140,7 +140,7 @@ export function quickQuote(input = {}) {
   let high = s.total.high + extraRows.reduce((a, r) => a + r.high, 0);
   if (opts.reserve) { const add = 0.1; low = r10(low * (1 + add)); high = r10(high * (1 + add)); }
   if (high < low) high = low;
-  const fixed = stabilize(rows.concat(extraRows).map((r) => ({ ...r })), { low, high, center: (low + high) / 2 }, { area, scope: scopeKey === "restore" ? "원상복구" : "철거" });
+  const fixed = stabilize(rows.concat(extraRows).map((r) => ({ ...r })), { low, high, center: (low + high) / 2 }, { area, scope: scopeKey === "restore" ? "원상복구" : "철거" }, { areaCalib: false }); // /estimate 는 평수 보정 제외 (옵션·현장조건 금액 유지)
   low = fixed.total.low; high = fixed.total.high;
   const center = fixed.total.center;
   const vat = r10(center * 0.1);

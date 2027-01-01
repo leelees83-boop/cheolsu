@@ -39,6 +39,16 @@ const DEFAULT_RULES = {
   maxArea: 200,
   siteVisitArea: 100,
   minJob: 0,               // 최소 작업비(만 원). 0 = 미설정. 친구 사업자 기준이 정해지면 넣기
+  // 2027-01-01 평수별 평당 단가 보정: 판정서 총액 중심 = 구간 perPyeong × 평수 (검증 32건 드라이런 기준)
+  areaCalib: [
+    { maxArea: 12, perPyeong: 18 },   // ~12평
+    { maxArea: 18, perPyeong: 20 },   // 13~18평
+    { maxArea: 30, perPyeong: 10 },   // 19~30평
+    { maxArea: 55, perPyeong: 7 },    // 31~55평
+    { maxArea: 999, perPyeong: 6.5 }, // 56평~
+  ],
+  areaCalibWidth: [0.6, 1.4],   // 보정 후 범위 = 중심×0.6 ~ 중심×1.4 (null이면 엔진 비율 유지)
+  areaCalibBandMul: [0.6, 1.6], // 시장 비교 밴드 = 구간 perPyeong × 이 배수
 };
 
 export let REGION = DEFAULT_REGION;
@@ -57,6 +67,26 @@ export function applyRatesConfig(cfg) {
   RATES = isObj(cfg.RATES) && Object.keys(cfg.RATES).length ? cfg.RATES : DEFAULT_RATES;
   GRADE_LABEL = isObj(cfg.GRADE_LABEL) ? cfg.GRADE_LABEL : DEFAULT_GRADE_LABEL;
   RULES = isObj(cfg.RULES) ? { ...DEFAULT_RULES, ...cfg.RULES } : DEFAULT_RULES;
+  // 설정(Firestore)에 보정표가 없거나 잘못되면 코드 기본 보정표를 쓴다 (설정 업로드 전에도 동작)
+  if (RULES !== DEFAULT_RULES) {
+    if (!validAreaCalib(RULES.areaCalib)) RULES.areaCalib = DEFAULT_RULES.areaCalib;
+    if (RULES.areaCalibWidth !== null && !validPair(RULES.areaCalibWidth)) RULES.areaCalibWidth = DEFAULT_RULES.areaCalibWidth;
+    if (!validPair(RULES.areaCalibBandMul)) RULES.areaCalibBandMul = DEFAULT_RULES.areaCalibBandMul;
+  }
+}
+
+const posNum = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
+function validPair(v) {
+  return Array.isArray(v) && v.length === 2 && posNum(v[0]) && posNum(v[1]) && v[0] <= 1 && v[1] >= 1;
+}
+function validAreaCalib(v) {
+  if (!Array.isArray(v) || !v.length) return false;
+  let prev = 0;
+  for (const r of v) {
+    if (!isObj(r) || !posNum(r.maxArea) || !posNum(r.perPyeong) || r.maxArea <= prev) return false;
+    prev = r.maxArea;
+  }
+  return true;
 }
 
 // 지금 살아 있는 값을 그대로 내보낸다(scripts/export-config.mjs 용)

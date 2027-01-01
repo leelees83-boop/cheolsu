@@ -131,10 +131,27 @@ function main() {
     app.replaceChildren(c);
   }
 
-  function totals(items) {
+  function totals(items, meta) {
     const low = items.reduce((s, i) => s + Number(i.low || 0), 0);
     const sumH = items.reduce((s, i) => s + Number(i.high || 0), 0) * (1 + (rules.upperBuffer ?? 0.15)) * (1 - cutPct / 100);
     const high = Math.max(sumH, low);
+    return calibArea({ low: r10(low), high: r10(high) }, meta);
+  }
+  // 평수별 평당 단가 보정 — 서버 calc.js calibrateArea 와 같은 식
+  function calibArea(t, meta) {
+    const area = Number(meta && meta.area);
+    const tbl = rules.areaCalib;
+    if (!(area > 0) || !Array.isArray(tbl) || !tbl.length) return t;
+    let row = tbl[tbl.length - 1];
+    for (const r of tbl) { if (area <= Number(r.maxArea)) { row = r; break; } }
+    const target = row.perPyeong * area;
+    const base = 1 - (rules.totalCut ?? 0.5);
+    const cutFrac = base > 0 ? (1 - cutPct / 100) / base : 1;
+    const w = rules.areaCalibWidth;
+    let low, high;
+    if (Array.isArray(w) && w.length === 2) { low = target * w[0]; high = target + (w[1] - 1) * target * cutFrac; }
+    else { const c = (t.low + t.high) / 2; const k = c > 0 ? target / c : 1; low = t.low * k; high = t.high * k; }
+    if (high < low) high = low;
     return { low: r10(low), high: r10(high) };
   }
 
@@ -197,7 +214,7 @@ function main() {
       drawSum();
     }
     function drawSum() {
-      const t = totals(items);
+      const t = totals(items, c.meta);
       sum.textContent = `${won(t.low)} ~ ${won(t.high)}`;
       sumNote.textContent = `상한에 ${cutPct}% 절삭 반영` + (t.high >= rules.registrationLimit ? " · 1,500만 원 이상: 등록업체 연결 대상" : "");
     }
@@ -275,7 +292,7 @@ function main() {
     }
     function drawCost() {
       const r = costCalc(costInput, LABOR, WASTE);
-      const t = totals(items);
+      const t = totals(items, c.meta);
       cout.replaceChildren(el("p", `인건비 ${won(r.laborMan)} · 폐기물 ${won(r.wasteMan)} · 원가 ${won(r.costMan)}`, "amt"));
       if (r.priceMan != null) {
         cout.append(el("p", `목표 이익률 ${r.marginRate}% 판매가 ${won(r.priceMan)}`, "range"));
@@ -363,7 +380,7 @@ function main() {
       fin.append(el("p", "확정을 누르면 고객용 견적서와 업체용 견적서가 함께 만들어지고 견적번호(Q-날짜-번호)가 붙습니다. 확정 뒤에는 고칠 수 없습니다.", "muted"));
       const fb = el("button", isMobile() ? "확정하고 고객에게 문자 보내기" : "확정하기", "btn wide"); fb.style.marginTop = "10px";
       fb.onclick = async () => {
-        const t = totals(items);
+        const t = totals(items, c.meta);
         if (!confirm(`${won(t.low)} ~ ${won(t.high)}로 확정하고 고객(${c.customer.phone})에게 보낼까요? 확정 후에는 고칠 수 없습니다.`)) return;
         try {
           const r = await api(`/api/admin/case/${c.id}/finalize`, { method: "POST", body: JSON.stringify({ items, customerNote: note.value }) });

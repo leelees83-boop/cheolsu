@@ -2,7 +2,7 @@
 // 흐름: 고객 접수 → AI 초안 → 사장님 검토 → 업체 확인 → 확정 → 고객에게 판정서 링크 발송
 //
 // 설정: ANTHROPIC_API_KEY, ADMIN_TOKEN (secret) · ALLOWED_ORIGINS, PHONE (vars) · DB (KV 바인딩)
-import { computeEstimate, summarize, marketCheck, setUpperCut } from "./calc.js";
+import { computeEstimate, summarize, marketCheck, setUpperCut, calibrateArea } from "./calc.js";
 import { costCalc } from "./cost.js";
 import { LABOR, WASTE } from "./refdata.js";
 import { RATES, RULES } from "./rates.js";
@@ -361,7 +361,8 @@ async function admin(req, env, path) {
   if (!action && req.method === "GET") {
     await applyUpperCut(db);
     const s = c.items.length ? summarize(c.items, c.meta, { risks: c.draft?.risks || [] }) : null;
-    return json({ ...c, market: s ? marketCheck(s.total, c.meta) : null });
+    const cal = s ? calibrateArea(s.total, c.meta) : null; // 평수별 평당 단가 보정 (판정서 초안과 같은 식)
+    return json({ ...c, market: s ? marketCheck(cal ? cal.total : s.total, c.meta) : null });
   }
 
   const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
@@ -401,6 +402,8 @@ async function admin(req, env, path) {
     if (!c.items.length) return json({ error: "empty", message: "항목이 하나도 없습니다." }, 400);
     await applyUpperCut(db);
     const s = summarize(c.items, c.meta, { risks: c.draft?.risks || [] });
+    const cal = calibrateArea(s.total, c.meta); // 고객 확정 금액도 판정서 초안과 같은 평수 보정 식
+    if (cal) s.total = cal.total;
     if (c.items.some((i) => ["D", "E"].includes(i.grade)) && !c.reviews.some((r) => r.respondedAt)) {
       s.flags.push("일부 단가는 군산 실측 전 값입니다. 현장 확인 후 확정됩니다.");
     }

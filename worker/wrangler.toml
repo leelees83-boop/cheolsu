@@ -3,6 +3,9 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 # 대시보드(Settings → Variables and Secrets)에만 설정한 일반 변수를 wrangler deploy가 지우지 않게 보존
 keep_vars = true
+# 관리자 화면은 함수.toString()으로 브라우저 코드를 만든다. esbuild keep_names 가 __name() 을 끼워 넣으면
+# 브라우저에서 ReferenceError 로 화면이 비므로 끈다.
+keep_names = false
 
 [ai]
 binding = "AI"

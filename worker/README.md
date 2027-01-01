@@ -14,7 +14,11 @@ Cloudflare `cheolsu-assess` 워커의 라이브 소스(27개 모듈)를 그대�
 - Plain text Vars: `ALLOWED_ORIGINS`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, `PHONE`
 - Bindings: KV `DB`, Workers AI `AI`
 
-## 관리자 주소 (`ADMIN_PATH` 시크릿)
+## 관리자 입구 `/login`
+- 고정 주소 `https://<워커 주소>/login` (홈 아래 "관리자 로그인" 링크). 구글 로그인 → `ADMIN_EMAILS` 허용 계정만 관리자 토큰을 받고, 자료(`/api/admin/*`)는 그 토큰 없이는 401입니다.
+- 화면 HTML만 누구나 열 수 있고 자료는 없습니다.
+
+## 관리자 주소 (`ADMIN_PATH` 시크릿, 선택)
 관리자 화면 주소는 코드에 없고 시크릿 `ADMIN_PATH`에서만 읽습니다.
 - 값: 영문·숫자·`-`·`_` 12~64자 (앞의 `/`는 넣어도 되고 빼도 됨). 예: 아무도 못 맞힐 긴 글자열
 - 관리자 화면: `https://<워커 주소>/<ADMIN_PATH>`, `/tracker`, `/test`

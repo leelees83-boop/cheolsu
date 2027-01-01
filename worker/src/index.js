@@ -44,12 +44,15 @@ import { injectStats } from "./landing/stats.js";
 // 관리자 주소는 코드에 적지 않고 Cloudflare 시크릿 ADMIN_PATH 에서만 읽는다.
 // 값이 없거나 형식이 틀리면 관리자 화면은 열리지 않는다 (옛 주소로 돌아가지 않음).
 // 형식: 영문·숫자·-·_ 12~64자 (앞의 / 는 있어도 없어도 됨)
-const ADMIN_RESERVED = /^(api|c|r|q|img|estimate|interior|admin|index|csh|assess|style|privacy|terms|cost|info)(\b|[-_.]|$)/i;
+const ADMIN_RESERVED = /^(api|c|r|q|img|estimate|interior|admin|login|index|csh|assess|style|privacy|terms|cost|info)(\b|[-_.]|$)/i;
 function adminPath(env) {
   const v = String((env && env.ADMIN_PATH) || "").trim().replace(/^\/+/, "").replace(/\/+$/, "");
   if (!/^[A-Za-z0-9_-]{12,64}$/.test(v) || ADMIN_RESERVED.test(v)) return "";
   return "/" + v;
 }
+// 누구나 기억하기 쉬운 고정 관리자 입구. 화면(HTML)만 열리고, 자료는 전부
+// 구글 로그인(ADMIN_EMAILS 허용 계정) 뒤 받는 토큰이 있어야 /api/admin/* 에서 내려온다.
+const LOGIN_PATH = "/login";
 // 관리자 화면 HTML에만 주소를 넣어 공통 메뉴(csh.js)가 관리자 메뉴를 그리게 한다.
 const adminHtml = (body, base) =>
   html(typeof body === "string" ? body.replace("</body>", "<script>window.__CSH_ADMIN=" + JSON.stringify(base) + ";</script></body>") : body);
@@ -106,7 +109,8 @@ async function statPost(req, env) {
   if (!ua || BOT_UA.test(ua)) return json({ ok: false, skipped: "bot" }, 200, { ...h, "Cache-Control": "no-store" });
   const ref = req.headers.get("Referer") || "";
   const adm = adminPath(env);
-  if ((adm && ref.indexOf(adm) >= 0) || ref.indexOf("noTrack=1") >= 0) return json({ ok: false, skipped: "noTrack" }, 200, { ...h, "Cache-Control": "no-store" });
+  let refPath = ""; try { refPath = new URL(ref).pathname; } catch (e) {}
+  if ((adm && ref.indexOf(adm) >= 0) || refPath === LOGIN_PATH || refPath.indexOf(LOGIN_PATH + "/") === 0 || ref.indexOf("noTrack=1") >= 0) return json({ ok: false, skipped: "noTrack" }, 200, { ...h, "Cache-Control": "no-store" });
   const b = await req.json().catch(() => null);
   if (!b || typeof b !== "object") return json({ error: "bad_body" }, 400, h);
   const page = String(b.page || "").toLowerCase();
@@ -559,9 +563,10 @@ export default {
         const a = await landingAsset(p);
         if (a) return a;
       }
-      const ADMIN = adminPath(env);
-      if (ADMIN) {
-        if (p === ADMIN) return adminHtml(adminPage(env.GOOGLE_CLIENT_ID || ""), ADMIN);
+      // 관리자 화면: 고정 입구 /login (구글 로그인) + 선택으로 비밀 주소 ADMIN_PATH
+      for (const ADMIN of [LOGIN_PATH, adminPath(env)]) {
+        if (!ADMIN) continue;
+        if (p === ADMIN || p === ADMIN + "/") return adminHtml(adminPage(env.GOOGLE_CLIENT_ID || ""), ADMIN);
         if (p === ADMIN + "/tracker") return adminHtml(trackerPage(env.GOOGLE_CLIENT_ID || ""), ADMIN);
         if (p === ADMIN + "/test") return adminHtml(testPage(), ADMIN);
       }

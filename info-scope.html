@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 유입 경로(ref) 저장: ?ref= 값(영문·숫자·-·_ 20자 이내)이 올 때만 sessionStorage에 갈아 둔다 */
+(function(){try{var r=new URLSearchParams(location.search).get("ref");if(r&&/^[A-Za-z0-9_-]{1,20}$/.test(r))sessionStorage.setItem("ref_code",r);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>원상복구 범위는 어떻게 정할까요? — 철수 바로 정리</title>

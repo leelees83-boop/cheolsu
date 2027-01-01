@@ -92,6 +92,7 @@
     fd.append("floor", $("as-floor").value);
     fd.append("elevator", $("as-elevator").value);
     fd.append("scope", $("as-scope").value);
+    fd.append("ref", sessionStorage.getItem("ref_code") || "");
     images.forEach((b, i) => fd.append("photos", b, `photo${i + 1}.jpg`));
     $("as-go").disabled = true; status("사진을 보내는 중… 30초 정도 걸립니다. 창을 닫지 말아 주세요.");
     try {

@@ -1,7 +1,7 @@
 // /interior — 상가 인테리어(개업·리모델링) 견적 화면
 // 흐름: 공간셈(gonggansem.com) 벤치마킹 — 업종 → 평수 → 층 → 마감 수준 → 현장 조건 → 남길 시설 → 공종별 견적서
 import { shell, QUOTE_CSS } from "./ui.js";
-import { TYPES, LEVELS, FLOORS, ALL_ITEMS, DEFAULT_ITEMS } from "../interior.js";
+import { TYPES, LEVELS, FLOORS, ALL_ITEMS, DEFAULT_ITEMS, SITE_ITEMS } from "../interior.js";
 
 // 업종별 기본 포함 공종(DEFAULT_ITEMS)은 interior.js 한 곳에서 온다(Firestore config.interior).
 const SITE_LABEL = { duct: "배기 덕트", gas: "가스", power: "전기 용량", bath: "화장실", facade: "외부(파사드)" };
@@ -178,7 +178,7 @@ const BODY = `
       <div class="seg" id="levels"></div>
     </div>
     <div class="step">
-      <div class="step-h"><b>05 현장 조건</b><span>모르면 '모름'으로 두세요 — 표준값으로 계산하고 '가정'으로 표시합니다</span></div>
+      <div class="step-h"><b>05 현장 조건</b><span>있음은 06에 넣고 없음은 뺍니다 · 모름은 고른 공종에 '가정'으로 표시합니다</span></div>
       <div class="conds" id="conds"></div>
     </div>
     <div class="step">
@@ -258,6 +258,7 @@ const PAGE_JS = `
 const TYPES = __TYPES__;
 const ALL_ITEMS = __ITEMS__;
 const DEFAULTS = __DEFAULTS__;
+const SITE_ITEMS = __SITE__;
 const state = { type: TYPES[0], area: 20, level: "표준", floor: "1층", items: DEFAULTS[TYPES[0]].slice(), site: { duct: "모름", gas: "모름", power: "모름", bath: "모름", facade: "모름" } };
 let last = null;
 let pickRatio = 0.5;
@@ -317,7 +318,14 @@ function renderControls() {
     const seg = document.createElement("div"); seg.className = "seg";
     ["있음", "없음", "모름"].forEach((v) => {
       const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.className = "chip" + (state.site[k] === v ? " on" : "");
-      b.onclick = () => { state.site[k] = v; renderControls(); calc(); };
+      b.onclick = () => {
+        state.site[k] = v;
+        // 있음 → 06에 체크, 없음 → 06에서 해제, 모름 → 고른 그대로 (가정 표시만)
+        const code = SITE_ITEMS[k];
+        if (code && v === "있음" && !state.items.includes(code)) state.items = [...state.items, code];
+        if (code && v === "없음") state.items = state.items.filter((c) => c !== code);
+        renderControls(); calc();
+      };
       seg.append(b);
     });
     row.append(s, seg); cond.append(row);
@@ -525,6 +533,7 @@ export function interiorPage() {
   const js = PAGE_JS
     .replace("__TYPES__", JSON.stringify(TYPES))
     .replace("__ITEMS__", JSON.stringify(ALL_ITEMS))
-    .replace("__DEFAULTS__", JSON.stringify(DEFAULT_ITEMS));
+    .replace("__DEFAULTS__", JSON.stringify(DEFAULT_ITEMS))
+    .replace("__SITE__", JSON.stringify(SITE_ITEMS));
   return shell("상가 인테리어 견적 · 철수 바로 정리", BODY, js, QUOTE_CSS + EXTRA_CSS);
 }

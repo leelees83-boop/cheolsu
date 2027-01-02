@@ -95,10 +95,14 @@ export function interiorQuote(input = {}) {
     : (DEFAULT_ITEMS[type] || DEFAULT_ITEMS.기타).slice();
 
   // 현장 조건: 있음/모름이면 포함, 없음이면 빠짐 (단, 사용자가 직접 뺀 건 존중)
+  // 2027-01-02 대표님 결정("고른 것만 넣어"): 고객이 06에서 공종을 직접 골랐으면 고른 것만 넣고,
+  // 현장 조건 '모름'은 (가정) 표시만 한다. 고른 게 없을 때만 예전처럼 현장 조건으로 넣고 뺀다.
+  const picked = Array.isArray(input.items) && input.items.length > 0;
   const site = input.site || {};
   const assumed = [];
   for (const [key, code] of Object.entries(SITE_ITEMS)) {
     const state = site[key];
+    if (picked) { if (state === "모름") assumed.push(code); continue; }
     if (state === "있음" || state === "모름") {
       if (!codes.includes(code)) codes.push(code);
       if (state === "모름") assumed.push(code);

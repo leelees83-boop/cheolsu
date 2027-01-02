@@ -195,7 +195,7 @@ const BODY = `
 
   <section class="card quoteCard" id="qCard">
     <div class="qslider no-print" id="qSliderBox">
-      <div class="qs-top"><span class="qs-label">범위 안에서 확정 금액 고르기</span><span class="qs-pct" id="qsPct">중간 50%</span></div>
+      <div class="qs-top"><span class="qs-label">확정 금액 고르기 · 10만 원 단위</span><span class="qs-pct" id="qsPct">중간 50%</span></div>
       <div class="qs-row">
         <input id="qsRange" type="range" min="0" max="0" step="10" value="0" aria-label="확정 금액 슬라이더">
         <input id="qsNum" type="number" min="0" max="0" step="10" value="0" aria-label="확정 금액 직접 입력">
@@ -209,7 +209,7 @@ const BODY = `
       </div>
     </div>
     <div class="qconfirm no-print" id="qConfirm">
-      <div class="qc-top"><span class="qc-label">견적 확정 요약</span><span class="qc-cnt" id="qcCnt">계산 중…</span></div>
+      <div class="qc-top"><span class="qc-label">고정가 견적 합계</span><span class="qc-cnt" id="qcCnt">계산 중…</span></div>
       <div class="qc-amt" id="qcAmt">-</div>
       <div class="qc-sub" id="qcSub">고르는 대로 실시간 계산됩니다 · VAT 별도</div>
       <div class="qc-meta" id="qcMeta"></div>
@@ -376,6 +376,29 @@ function clampPicked(d, val) {
   if (hi <= lo) return lo;
   return Math.max(lo, Math.min(hi, round10(val)));
 }
+// 10만 원 단위 고정가 나누기: 고른 합계(pickedAmt)를 공종별 고정가로 나누고, 합이 정확히 맞게 맞춘다.
+// 단위가 만 원이라 10 = 10만 원.
+function fixedSplit(d) {
+  const P = pickedAmt;
+  const fa = d.totals.floorAdd || 0;
+  const floorAmt = fa ? round10(P * fa / (1 + fa)) : 0;
+  const base = P - floorAmt;
+  const sLo = d.rows.reduce((a, r) => a + r.low, 0), sHi = d.rows.reduce((a, r) => a + r.high, 0);
+  const r = sHi > sLo ? Math.max(0, Math.min(1, (base - sLo) / (sHi - sLo))) : 0.5;
+  const items = d.rows.map((x) => round10(x.low + (x.high - x.low) * r));
+  let diff = base - items.reduce((a, v) => a + v, 0);
+  let guard = 500;
+  while (diff !== 0 && guard-- > 0) {
+    const up = diff > 0;
+    let best = -1, room = -1;
+    d.rows.forEach((x, i) => { const rm = up ? x.high - items[i] : items[i] - x.low; if (rm > room) { room = rm; best = i; } });
+    if (best < 0) break;
+    if (room < 10) { best = items.indexOf(Math.max.apply(null, items)); }
+    items[best] += up ? 10 : -10; diff += up ? -10 : 10;
+  }
+  return { items, floorAmt, total: items.reduce((a, v) => a + v, 0) + floorAmt };
+}
+function manw(v) { return v.toLocaleString("ko-KR") + "만"; }
 function syncPickedUI(d) {
   const lo = d.totals.low, hi = d.totals.high;
   const span = Math.max(0, hi - lo);
@@ -383,15 +406,14 @@ function syncPickedUI(d) {
   pickRatio = ratio;
   const pct = Math.round(ratio * 100);
   const pickedTxt = pickedAmt.toLocaleString("ko-KR") + "만 원";
-  const rng = lo.toLocaleString("ko-KR") + "~" + hi.toLocaleString("ko-KR") + "만 원";
   const ppPicked = Math.round((pickedAmt / d.input.area) * 10) / 10;
   const cntTxt = d.rows.length + "개 공종 반영";
   const meta = d.input.type + " " + d.input.area + "평 · " + d.input.floor + " · " + d.input.level;
   const sb = $("#qSliderBox"); if (sb) sb.style.opacity = "1";
   const rg = $("#qsRange"), num = $("#qsNum");
   rg.disabled = false; num.disabled = false;
-  rg.min = lo; rg.max = hi; rg.step = span >= 10 ? 10 : 1; rg.value = pickedAmt;
-  num.min = lo; num.max = hi; num.step = span >= 10 ? 10 : 1; num.value = pickedAmt;
+  rg.min = lo; rg.max = hi; rg.step = 10; rg.value = pickedAmt;
+  num.min = lo; num.max = hi; num.step = 10; num.value = pickedAmt;
   $("#qsMin").textContent = lo.toLocaleString("ko-KR") + "만";
   $("#qsMid").textContent = round10((lo + hi) / 2).toLocaleString("ko-KR") + "만";
   $("#qsMax").textContent = hi.toLocaleString("ko-KR") + "만";
@@ -400,11 +422,11 @@ function syncPickedUI(d) {
     const sv = Number(b.dataset.snap);
     b.classList.toggle("on", Math.abs(sv - ratio) < 0.04);
   });
-  $("#qcCnt").textContent = cntTxt + " · 확정가";
+  $("#qcCnt").textContent = cntTxt + " · 고정가";
   $("#qcAmt").textContent = pickedTxt;
-  $("#qcSub").textContent = "범위 " + rng + " · 평당 " + ppPicked + "만 · VAT 별도";
+  $("#qcSub").textContent = "10만 원 단위 고정가 · 평당 " + ppPicked + "만 · VAT 별도";
   $("#qcMeta").textContent = meta;
-  $("#dockSub").textContent = "확정 희망가 · " + cntTxt + " (범위 " + rng + ")";
+  $("#dockSub").textContent = "고정가 견적 · " + cntTxt + " · VAT 별도";
   $("#dockAmt").innerHTML = pickedTxt + "<small>평당 " + ppPicked + "만</small>";
   renderQuote(d);
 }
@@ -417,20 +439,23 @@ function render(d) {
 }
 
 function renderQuote(d) {
-  const rows = d.rows.map((r) => {
-    const itemAmt = round10(r.low + (r.high - r.low) * pickRatio);
-    return '<div class="qline"><div class="q-l"><b>' + r.name + (r.assumed ? ' <span style="color:#E96E0D">(가정)</span>' : "") + '</b><span class="q-spec">' + r.spec + ' · 확정 ' + itemAmt.toLocaleString("ko-KR") + '만</span></div><div class="q-a">' + (r.low.toLocaleString("ko-KR") + "~" + r.high.toLocaleString("ko-KR") + "만") + '</div></div>';
-  }).join("");
+  const fx = fixedSplit(d);
+  const area = d.input.area;
+  const rows = d.rows.map((r, i) => {
+    const amt = fx.items[i];
+    const spec = r.unit === "py" ? area + "평 × 평당 " + (Math.round((amt / area) * 10) / 10) + "만" : "1식";
+    return '<div class="qline"><div class="q-l"><b>' + r.name + (r.assumed ? ' <span style="color:#E96E0D">(가정)</span>' : "") + '</b><span class="q-spec">' + spec + '</span></div><div class="q-a">' + manw(amt) + '</div></div>';
+  }).join("") + (fx.floorAmt ? '<div class="qline"><div class="q-l"><b>자재 운반·양중</b><span class="q-spec">' + d.input.floor + ' · 공사비의 ' + Math.round(d.totals.floorAdd * 100) + '%</span></div><div class="q-a">' + manw(fx.floorAmt) + '</div></div>' : "");
   const no = d.notIncluded.map((x) => "<li>" + x + "</li>").join("");
-  const ppPicked = Math.round((pickedAmt / d.input.area) * 10) / 10;
+  const ppPicked = Math.round((fx.total / area) * 10) / 10;
   $("#qSheet").innerHTML = '<div class="qsheet">' +
     '<div class="qhead"><div><h1>견 적 서</h1><div class="brand">철수 바로 정리 · 상가 인테리어</div></div>' +
-    '<div class="qno">' + new Date().toLocaleDateString("ko-KR") + '<b>' + d.input.type + " " + d.input.area + "평 " + d.input.level + '</b></div></div>' +
+    '<div class="qno">' + new Date().toLocaleDateString("ko-KR") + '<b>' + d.input.type + " " + area + "평 " + d.input.level + '</b></div></div>' +
     '<div class="qbiz"><b>공사 장소</b> <span class="blank"></span> &nbsp; <b>공사 기간</b> 실측·착공 협의<br><b>공사 범위</b> ' + d.rows.map((r) => r.name).join(", ") + ' <span class="muted">(' + d.input.floor + ")</span></div>" +
-    '<div class="qsec"><div class="qsec-h">공종별 내역<span>단위: 만 원 · VAT 별도</span></div>' + rows + "</div>" +
-    '<div class="q-tot"><b>확정 희망 합계</b><div class="amt">' + pickedAmt.toLocaleString("ko-KR") + '만 원<span class="sub">범위 ' + d.totals.low.toLocaleString("ko-KR") + "~" + d.totals.high.toLocaleString("ko-KR") + '만 · 평당 ' + ppPicked + '만 · 부가세 별도</span></div></div>' +
+    '<div class="qsec"><div class="qsec-h">공종별 내역<span>단위: 만 원 · 10만 원 단위 · VAT 별도</span></div>' + rows + "</div>" +
+    '<div class="q-tot"><b>합계</b><div class="amt">' + fx.total.toLocaleString("ko-KR") + '만 원<span class="sub">평당 ' + ppPicked + '만 · 부가세 별도</span></div></div>' +
     '<div class="qsec"><div class="qsec-h">별도 안내 · 유의사항</div><ul class="qterms"><li>위 금액에 포함되지 않는 항목:</li>' + no +
-    '<li>금액은 참고 범위이며 실측·자재 선택 후 확정됩니다. 철거·폐기물은 별도 견적입니다.</li>' +
+    '<li>10만 원 단위 고정가입니다. 실측 결과 공사 범위나 자재가 바뀌면 다시 견적합니다. 철거·폐기물은 별도 견적입니다.</li>' +
     '<li>현장 조건이 모름인 항목은 표준값(가정)으로 계산했습니다.</li></ul></div></div>';
 }
 
@@ -474,12 +499,11 @@ $("#qSendBig").onclick = () => { const p = $("#qSendPanel"); p.classList.toggle(
 $("#qPrintBig").onclick = () => window.print();
 const qMsg = (m) => { const b = $("#interiorSendMsg"); if (b) b.textContent = m; };
 function quoteText(d) {
-  const ppPicked = Math.round((pickedAmt / d.input.area) * 10) / 10;
-  const lines = d.rows.map((r) => {
-    const itemAmt = round10(r.low + (r.high - r.low) * pickRatio);
-    return "· " + r.name + " : " + itemAmt.toLocaleString("ko-KR") + "만 (범위 " + r.low.toLocaleString("ko-KR") + "~" + r.high.toLocaleString("ko-KR") + "만)";
-  });
-  return "[철수 바로 정리 인테리어 견적]\\n" + d.input.type + " " + d.input.area + "평 · " + d.input.level + " · " + d.input.floor + "\\n\\n" + lines.join("\\n") + "\\n\\n확정 희망 합계 " + pickedAmt.toLocaleString("ko-KR") + "만 원 (VAT 별도)\\n전체 범위 " + d.totals.low.toLocaleString("ko-KR") + "~" + d.totals.high.toLocaleString("ko-KR") + "만 원 · 평당 " + ppPicked + "만 원\\n철거·폐기물 별도 · 실측 후 확정";
+  const fx = fixedSplit(d);
+  const ppPicked = Math.round((fx.total / d.input.area) * 10) / 10;
+  const lines = d.rows.map((r, i) => "· " + r.name + " : " + manw(fx.items[i]));
+  if (fx.floorAmt) lines.push("· 자재 운반·양중(" + d.input.floor + ") : " + manw(fx.floorAmt));
+  return "[철수 바로 정리 인테리어 견적]\\n" + d.input.type + " " + d.input.area + "평 · " + d.input.level + " · " + d.input.floor + "\\n\\n" + lines.join("\\n") + "\\n\\n합계 " + fx.total.toLocaleString("ko-KR") + "만 원 (10만 원 단위 고정가 · VAT 별도)\\n평당 " + ppPicked + "만 원 · 철거·폐기물 별도";
 }
 document.querySelectorAll(".qsend .ch button").forEach((b) => b.onclick = async () => {
   if (!last) return;
